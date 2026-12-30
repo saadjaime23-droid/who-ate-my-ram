@@ -51,7 +51,7 @@ On Linux we closed real apps and compared the tool's figure with what the kernel
 | A heavy Electron app | 771, 767, 771 MB | 774, 770, 774 MB |
 | A small Electron app | 141, 139, 143 MB | 145, 141, 146 MB |
 
-**What has not been checked yet:** nobody has repeated that experiment on a real Windows or Mac desktop. If your numbers look wrong, [open an issue](https://github.com/saadjaime23-droid/who-ate-my-ram/issues/new?template=wrong-number.yml). [How it measures](docs/how-it-measures.md) has the details.
+**What has not been checked yet:** the [automatic tests](https://github.com/saadjaime23-droid/who-ate-my-ram/actions/workflows/test.yml) run it on Windows, macOS and Linux machines, but nobody has repeated that experiment on a Windows or Mac desktop with everyday apps open. If your numbers look wrong, [open an issue](https://github.com/saadjaime23-droid/who-ate-my-ram/issues/new?template=wrong-number.yml). [How it measures](docs/how-it-measures.md) has the details.
 
 ## Options
 
