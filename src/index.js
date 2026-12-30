@@ -34,13 +34,22 @@ export function buildReport(scan, { catalog = loadCatalog(), probe, ignore, now 
   };
 }
 
-/** The tool does not count itself. */
-const ownProcesses = (scan) => {
-  const mine = new Set([process.pid]);
-  const parent = scan.processes.find((p) => p.pid === process.ppid);
-  if (parent && /\b(npx|npm)\b|npx-cli|npm-cli/.test(parent.args.join(' '))) mine.add(parent.pid);
+/** The tool does not count itself, nor the npx (and its shell) that started it. */
+export function ownProcesses(scan, pid = process.pid, ppid = process.ppid) {
+  const mine = new Set([pid]);
+  const chain = [];
+  let next = scan.processes.find((p) => p.pid === ppid);
+  for (let i = 0; next && i < 5; i++) {
+    chain.push(next.pid);
+    if (/\b(npx|npm)\b/.test([next.name, next.exe, ...next.args].join(' '))) {
+      for (const p of chain) mine.add(p);
+      break;
+    }
+    const { ppid: up } = next;
+    next = scan.processes.find((p) => p.pid === up);
+  }
   return mine;
-};
+}
 
 export async function measure(options = {}) {
   const scan = await scanProcesses();

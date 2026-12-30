@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { groupProcesses } from '../src/group.js';
-import { buildReport } from '../src/index.js';
+import { buildReport, ownProcesses } from '../src/index.js';
 
 const MB = 1024 ** 2;
 const files = (...list) => (p) => list.includes(p);
@@ -178,4 +178,10 @@ test('The report never carries command lines or file paths of processes', () => 
   const scan = { os: 'linux', method: 'pss', total: 8e9, available: 4e9, processes: [proc(1, 0, '/home/me/secret/app', 100, ['app', '--token=hunter2'])] };
   const json = JSON.stringify(buildReport(scan, { probe: files() }));
   assert.ok(!json.includes('hunter2') && !json.includes('secret'));
+});
+
+test('The tool leaves itself and npx out, but not the terminal', () => {
+  const scan = { os: 'linux', processes: [proc(1, 0, '/usr/bin/bash', 5), proc(2, 1, '/usr/bin/node', 90, ['npm exec github:me/tool']), proc(3, 2, '/usr/bin/dash', 1, ['sh', '-c', 'tool']), proc(4, 3, '/usr/bin/node', 40, ['node', 'tool.js'])] };
+  assert.deepEqual([...ownProcesses(scan, 4, 3)].sort(), [2, 3, 4]);
+  assert.deepEqual([...ownProcesses({ processes: scan.processes.slice(0, 1) }, 9, 1)], [9]);
 });
