@@ -1,0 +1,21 @@
+{
+  "name": "Cursor",
+  "alternatives": [
+    {
+      "name": "Zed",
+      "url": "https://zed.dev",
+      "source": "https://github.com/zed-industries/zed",
+      "license": "GPL-3.0-or-later",
+      "builtWith": "Rust",
+      "os": [
+        "windows",
+        "macos",
+        "linux"
+      ],
+      "note": {
+        "en": "Closest to VS Code in feel. Far fewer extensions.",
+        "es": "Lo más parecido a VS Code. Tiene muchas menos extensiones."
+      }
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "name": "Microsoft Edge",
+  "match": [
+    "msedge"
+  ],
+  "tip": {
+    "en": "Turn on sleeping tabs: open edge://settings/system.",
+    "es": "Activa las pestañas en suspensión: abre edge://settings/system."
+  }
+}

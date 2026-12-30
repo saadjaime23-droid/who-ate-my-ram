@@ -1,0 +1,40 @@
+{
+  "name": "Spotify",
+  "website": "https://open.spotify.com",
+  "alternatives": [
+    {
+      "name": "ncspot",
+      "url": "https://github.com/hrkfdn/ncspot",
+      "source": "https://github.com/hrkfdn/ncspot",
+      "license": "BSD-2-Clause",
+      "builtWith": "Rust",
+      "terminal": true,
+      "os": [
+        "windows",
+        "macos",
+        "linux"
+      ],
+      "note": {
+        "en": "Needs Spotify Premium.",
+        "es": "Necesita Spotify Premium."
+      }
+    },
+    {
+      "name": "spotify_player",
+      "url": "https://github.com/aome510/spotify-player",
+      "source": "https://github.com/aome510/spotify-player",
+      "license": "MIT",
+      "builtWith": "Rust",
+      "terminal": true,
+      "os": [
+        "windows",
+        "macos",
+        "linux"
+      ],
+      "note": {
+        "en": "Needs Spotify Premium.",
+        "es": "Necesita Spotify Premium."
+      }
+    }
+  ]
+}

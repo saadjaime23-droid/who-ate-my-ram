@@ -1,0 +1,110 @@
+<h1 align="center">who-ate-my-ram</h1>
+
+<p align="center">
+  <b>See which apps are eating your RAM, which ones are a browser in disguise, and what to use instead.</b>
+</p>
+
+<p align="center">
+  <img src="docs/demo.gif" width="820" alt="The report draws your memory as a RAM stick. Ticking Visual Studio Code and Slack frees 2.9 GB, and opening Visual Studio Code lists lighter editors.">
+</p>
+
+<p align="center">
+  <a href="https://saadjaime23-droid.github.io/who-ate-my-ram/">Try the demo in your browser</a> &nbsp; | &nbsp; <a href="README.es.md">Leer en español</a>
+</p>
+
+```sh
+npx github:saadjaime23-droid/who-ate-my-ram
+```
+
+That is the whole installation. You need [Node.js](https://nodejs.org) 18 or newer and [Git](https://git-scm.com), on Windows, macOS or Linux.
+
+## Why
+
+Slack, Discord, Teams, Notion, VS Code, Spotify and WhatsApp for Windows each run on a browser engine. Your task manager shows them as a dozen loose processes, or hides the engine under a name like `msedgewebview2.exe`.
+
+This tool adds the pieces up and shows you one number per app.
+
+- **Your memory as a RAM stick.** 512 squares, each one a slice of what you have installed.
+- **Browsers in disguise.** It looks at the files each app ships to find Electron, CEF and Qt WebEngine, and it charges WebView2 and WebKit to the app that opened them.
+- **What you would get back.** Tick apps and watch the squares empty.
+- **Something else to use.** Open source alternatives that do not carry a browser, for the system you are on, with the catch written next to each one.
+- **Before and after.** Save today's numbers, change something, measure again.
+- **An image to share.** With your app names, or without them.
+
+## Is it safe to run?
+
+- It only reads. It never closes an app and never asks for an administrator password.
+- Nothing leaves your computer. There is no telemetry, no account and no network request.
+- It has zero dependencies, so `npx` downloads this repository and nothing else.
+- The report is served on `127.0.0.1` behind a random token, and stops when you press Ctrl+C.
+- It writes one file, and only if you press **Save as my "before"**.
+
+## How accurate is it?
+
+It counts the memory an app holds that nobody else is using, which is what you get back when you close it. On Windows and macOS that is the same number your task manager shows, added up per app.
+
+On Linux we closed real apps and compared the tool's figure with what the kernel released, three times each:
+
+| App | The tool said | The kernel got back |
+| --- | --- | --- |
+| Google Chrome | 172, 173, 172 MB | 176, 176, 175 MB |
+| A heavy Electron app | 771, 767, 771 MB | 774, 770, 774 MB |
+| A small Electron app | 141, 139, 143 MB | 145, 141, 146 MB |
+
+**What has not been checked yet:** nobody has repeated that experiment on a real Windows or Mac desktop. If your numbers look wrong, [open an issue](https://github.com/saadjaime23-droid/who-ate-my-ram/issues/new?template=wrong-number.yml). [How it measures](docs/how-it-measures.md) has the details.
+
+## Options
+
+Add any of these to the end of the command:
+
+| Option | What it does |
+| --- | --- |
+| `--text` | Only prints the summary |
+| `--json` | Everything as JSON, for your own scripts |
+| `--card ram.svg` | Saves the image to share |
+| `--hide-names` | Leaves app names out of that image |
+| `--demo` | An example computer with made-up numbers |
+| `--lang es` | Español |
+
+## Add an app in two minutes
+
+The catalog is one small JSON file per app in [`catalog/`](catalog). You do not need to know JavaScript.
+
+```json
+{
+  "name": "Postman",
+  "match": ["postman"],
+  "website": "https://web.postman.co",
+  "alternatives": [
+    {
+      "name": "Your suggestion",
+      "url": "https://example.org",
+      "source": "https://github.com/example/app",
+      "license": "MIT",
+      "builtWith": "Rust",
+      "os": ["windows", "macos", "linux"],
+      "note": { "en": "What you gain, and what you lose.", "es": "Qué ganas y qué pierdes." }
+    }
+  ]
+}
+```
+
+An alternative must be open source and must not bring its own browser. [CONTRIBUTING.md](CONTRIBUTING.md) explains how to check that.
+
+## Similar tools
+
+- [appmem for Linux](https://pypi.org/project/appmem/) and [appmem for macOS](https://github.com/FraCata00/appmem) (two projects, same name) show memory per app live in the terminal. The macOS one can also quit apps and alert you.
+- [metop](https://docs.rs/crate/metop) goes much deeper into Linux memory than this tool does.
+- Task Manager, Activity Monitor and `htop` are better for watching one process.
+
+This one is for the question "which app should I replace, and with what?"
+
+## This is not a complaint about developers
+
+Electron lets small teams ship on three systems at once, and many of these apps would not exist without it. Memory is also there to be used: if your computer feels fine, change nothing.
+
+## About
+
+Built with help from AI (Claude). The accuracy table comes from running the tool, and every alternative's license and framework was checked in its own repository.
+
+MIT licensed. The typefaces, [Anybody](https://github.com/Etcetera-Type-Co/Anybody) and [Instrument Sans](https://github.com/Instrument/instrument-sans), are under the SIL Open Font License.

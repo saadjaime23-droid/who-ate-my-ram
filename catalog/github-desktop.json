@@ -1,0 +1,58 @@
+{
+  "name": "GitHub Desktop",
+  "match": [
+    "githubdesktop"
+  ],
+  "alternatives": [
+    {
+      "name": "SourceGit",
+      "url": "https://github.com/sourcegit-scm/sourcegit",
+      "source": "https://github.com/sourcegit-scm/sourcegit",
+      "license": "MIT",
+      "builtWith": "C#, Avalonia",
+      "os": [
+        "windows",
+        "macos",
+        "linux"
+      ],
+      "note": {
+        "en": "A regular window with buttons. No GitHub pull request view.",
+        "es": "Una ventana normal con botones. No muestra pull requests de GitHub."
+      }
+    },
+    {
+      "name": "Lazygit",
+      "url": "https://github.com/jesseduffield/lazygit",
+      "source": "https://github.com/jesseduffield/lazygit",
+      "license": "MIT",
+      "builtWith": "Go",
+      "terminal": true,
+      "os": [
+        "windows",
+        "macos",
+        "linux"
+      ],
+      "note": {
+        "en": "Covers daily Git work from the keyboard.",
+        "es": "Cubre el uso diario de Git desde el teclado."
+      }
+    },
+    {
+      "name": "GitUI",
+      "url": "https://github.com/gitui-org/gitui",
+      "source": "https://github.com/gitui-org/gitui",
+      "license": "MIT",
+      "builtWith": "Rust",
+      "terminal": true,
+      "os": [
+        "windows",
+        "macos",
+        "linux"
+      ],
+      "note": {
+        "en": "Smaller feature set than Lazygit.",
+        "es": "Tiene menos funciones que Lazygit."
+      }
+    }
+  ]
+}

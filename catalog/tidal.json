@@ -1,0 +1,7 @@
+{
+  "name": "TIDAL",
+  "match": [
+    "tidal-hifi"
+  ],
+  "website": "https://listen.tidal.com"
+}

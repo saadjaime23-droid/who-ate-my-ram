@@ -1,0 +1,35 @@
+{
+  "name": "Obsidian",
+  "alternatives": [
+    {
+      "name": "QOwnNotes",
+      "url": "https://www.qownnotes.org",
+      "source": "https://github.com/pbek/QOwnNotes",
+      "license": "GPL-2.0",
+      "builtWith": "C++, Qt",
+      "os": [
+        "windows",
+        "macos",
+        "linux"
+      ],
+      "note": {
+        "en": "Plain Markdown files. Plainer look and fewer plugins.",
+        "es": "Archivos Markdown normales. Más austero y con menos plugins."
+      }
+    },
+    {
+      "name": "FSNotes",
+      "url": "https://fsnot.es",
+      "source": "https://github.com/glushchenko/fsnotes",
+      "license": "MIT",
+      "builtWith": "Swift",
+      "os": [
+        "macos"
+      ],
+      "note": {
+        "en": "Plain Markdown files. Only for Mac and iPhone.",
+        "es": "Archivos Markdown normales. Solo para Mac y iPhone."
+      }
+    }
+  ]
+}

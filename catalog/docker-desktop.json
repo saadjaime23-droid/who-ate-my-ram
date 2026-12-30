@@ -1,0 +1,42 @@
+{
+  "name": "Docker Desktop",
+  "match": [
+    "docker",
+    "com.docker.backend"
+  ],
+  "alternatives": [
+    {
+      "name": "Colima",
+      "url": "https://github.com/abiosoft/colima",
+      "source": "https://github.com/abiosoft/colima",
+      "license": "MIT",
+      "builtWith": "Go",
+      "terminal": true,
+      "os": [
+        "macos",
+        "linux"
+      ],
+      "note": {
+        "en": "Same docker commands, no dashboard. The virtual machine still uses memory.",
+        "es": "Los mismos comandos de docker, sin panel. La máquina virtual sigue usando memoria."
+      }
+    },
+    {
+      "name": "Podman",
+      "url": "https://podman.io",
+      "source": "https://github.com/containers/podman",
+      "license": "Apache-2.0",
+      "builtWith": "Go",
+      "terminal": true,
+      "os": [
+        "windows",
+        "macos",
+        "linux"
+      ],
+      "note": {
+        "en": "On Linux it needs no background service. On Windows and Mac it still needs a virtual machine.",
+        "es": "En Linux no deja un servicio corriendo. En Windows y Mac sí necesita una máquina virtual."
+      }
+    }
+  ]
+}

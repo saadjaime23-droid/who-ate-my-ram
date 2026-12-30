@@ -1,0 +1,7 @@
+{
+  "name": "Claude",
+  "match": [
+    "claude-desktop"
+  ],
+  "website": "https://claude.ai"
+}

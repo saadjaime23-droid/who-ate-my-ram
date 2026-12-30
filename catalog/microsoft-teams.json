@@ -1,0 +1,10 @@
+{
+  "name": "Microsoft Teams",
+  "match": [
+    "ms-teams",
+    "msteams",
+    "teams",
+    "teams-for-linux"
+  ],
+  "website": "https://teams.microsoft.com"
+}

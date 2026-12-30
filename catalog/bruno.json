@@ -1,0 +1,38 @@
+{
+  "name": "Bruno",
+  "alternatives": [
+    {
+      "name": "Yaak",
+      "url": "https://yaak.app",
+      "source": "https://github.com/mountain-loop/yaak",
+      "license": "MIT",
+      "builtWith": "Rust, Tauri",
+      "os": [
+        "windows",
+        "macos",
+        "linux"
+      ],
+      "note": {
+        "en": "Uses the web view already in your system instead of shipping a browser.",
+        "es": "Usa el visor web que ya trae tu sistema en vez de cargar un navegador."
+      }
+    },
+    {
+      "name": "Hurl",
+      "url": "https://hurl.dev",
+      "source": "https://github.com/Orange-OpenSource/hurl",
+      "license": "Apache-2.0",
+      "builtWith": "Rust",
+      "terminal": true,
+      "os": [
+        "windows",
+        "macos",
+        "linux"
+      ],
+      "note": {
+        "en": "Requests live in plain text files. No window.",
+        "es": "Las peticiones son archivos de texto. No tiene ventana."
+      }
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "name": "Lens",
+  "match": [
+    "openlens",
+    "lens-desktop"
+  ],
+  "alternatives": [
+    {
+      "name": "K9s",
+      "url": "https://k9scli.io",
+      "source": "https://github.com/derailed/k9s",
+      "license": "Apache-2.0",
+      "builtWith": "Go",
+      "terminal": true,
+      "os": [
+        "windows",
+        "macos",
+        "linux"
+      ],
+      "note": {
+        "en": "Same clusters, from the keyboard.",
+        "es": "Los mismos clústeres, desde el teclado."
+      }
+    }
+  ]
+}

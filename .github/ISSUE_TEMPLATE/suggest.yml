@@ -1,0 +1,29 @@
+name: Suggest an alternative / Sugerir una alternativa
+description: A lighter app for something that eats memory
+labels: [catalog]
+body:
+  - type: input
+    id: heavy
+    attributes:
+      label: Which app is heavy? / ¿Qué app pesa mucho?
+    validations:
+      required: true
+  - type: input
+    id: lighter
+    attributes:
+      label: What do you use instead? / ¿Qué usas en su lugar?
+      description: Link to its source code / Enlace a su código
+    validations:
+      required: true
+  - type: textarea
+    id: catch
+    attributes:
+      label: What do people lose by switching? / ¿Qué se pierde al cambiar?
+    validations:
+      required: true
+  - type: checkboxes
+    id: mine
+    attributes:
+      label: Anything we should know?
+      options:
+        - label: I work on the app I am suggesting / Trabajo en la app que sugiero

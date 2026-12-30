@@ -1,0 +1,10 @@
+{
+  "name": "Google Chrome",
+  "match": [
+    "chrome"
+  ],
+  "tip": {
+    "en": "Turn on Memory Saver: open chrome://settings/performance.",
+    "es": "Activa el ahorro de memoria: abre chrome://settings/performance."
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "name": "balenaEtcher",
+  "match": [
+    "etcher"
+  ],
+  "alternatives": [
+    {
+      "name": "Rufus",
+      "url": "https://rufus.ie",
+      "source": "https://github.com/pbatard/rufus",
+      "license": "GPL-3.0",
+      "builtWith": "C",
+      "os": [
+        "windows"
+      ],
+      "note": {
+        "en": "One small file, nothing to install.",
+        "es": "Un solo archivo pequeño, sin instalar nada."
+      }
+    },
+    {
+      "name": "Raspberry Pi Imager",
+      "url": "https://www.raspberrypi.com/software/",
+      "source": "https://github.com/raspberrypi/rpi-imager",
+      "license": "Apache-2.0",
+      "builtWith": "C++, Qt",
+      "os": [
+        "windows",
+        "macos",
+        "linux"
+      ],
+      "note": {
+        "en": "Writes any image file, not only Raspberry Pi ones.",
+        "es": "Graba cualquier imagen, no solo las de Raspberry Pi."
+      }
+    }
+  ]
+}

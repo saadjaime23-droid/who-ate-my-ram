@@ -1,0 +1,26 @@
+{
+  "name": "Element",
+  "match": [
+    "element-desktop",
+    "element nightly"
+  ],
+  "website": "https://app.element.io",
+  "alternatives": [
+    {
+      "name": "Nheko",
+      "url": "https://nheko-reborn.github.io",
+      "source": "https://github.com/Nheko-Reborn/nheko",
+      "license": "GPL-3.0",
+      "builtWith": "C++, Qt",
+      "os": [
+        "windows",
+        "macos",
+        "linux"
+      ],
+      "note": {
+        "en": "Everyday Matrix chat. Some newer Element features are missing.",
+        "es": "Chat de Matrix para el día a día. Le faltan funciones nuevas de Element."
+      }
+    }
+  ]
+}

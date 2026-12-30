@@ -1,0 +1,24 @@
+name: A number looks wrong / Un número se ve mal
+description: Wrong memory, wrong app name, or a missing app
+labels: [accuracy]
+body:
+  - type: dropdown
+    id: system
+    attributes:
+      label: System / Sistema
+      options: [Windows, macOS, Linux]
+    validations:
+      required: true
+  - type: textarea
+    id: wrong
+    attributes:
+      label: What does it show, and what does your task manager show?
+      placeholder: "Slack: 900 MB here, 1.4 GB in Task Manager"
+    validations:
+      required: true
+  - type: textarea
+    id: json
+    attributes:
+      label: Output of the command with --json at the end (optional)
+      description: It contains the names of your open apps. Delete any you would rather not share. It has no file paths or command lines.
+      render: json

@@ -1,0 +1,22 @@
+{
+  "name": "Notion",
+  "website": "https://www.notion.so",
+  "alternatives": [
+    {
+      "name": "AppFlowy",
+      "url": "https://appflowy.com",
+      "source": "https://github.com/AppFlowy-IO/AppFlowy",
+      "license": "AGPL-3.0",
+      "builtWith": "Flutter, Rust",
+      "os": [
+        "windows",
+        "macos",
+        "linux"
+      ],
+      "note": {
+        "en": "Pages and databases on your own computer. Smaller template library.",
+        "es": "Páginas y bases de datos en tu compu. Menos plantillas."
+      }
+    }
+  ]
+}

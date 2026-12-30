@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>who-ate-my-ram</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <span class="brand"><svg viewBox="0 0 28 20" width="28" height="20" aria-hidden="true"><path d="M1 1h26v6a2.5 2.5 0 0 0 0 5v3h-9v-3h-3v3H1v-3a2.5 2.5 0 0 0 0-5z" fill="#0D5B46"/><path d="M4 4h5v5H4zM11.500 4h5v5h-5zM19 4h5v5h-5z" fill="#161C1B"/><path d="M5 5h3v3H5z" fill="#EE5A3A"/><path d="M12.500 5h3v3h-3z" fill="#EE5A3A"/><path d="M20 5h3v3h-3z" fill="#3987E5"/></svg>who-ate-my-ram</span>
+  <div class="tools">
+    <div class="langs" role="group" aria-label="Language / Idioma">
+      <button type="button" data-lang="en" lang="en">English</button>
+      <button type="button" data-lang="es" lang="es">Español</button>
+    </div>
+    <button type="button" class="btn" id="again"></button>
+  </div>
+</header>
+<main id="main" aria-live="off"></main>
+<div class="bar" id="bar" hidden></div>
+<dialog id="share"></dialog>
+<div id="tip" role="tooltip" hidden></div>
+<script type="module" src="app.js"></script>
+</body>
+</html>

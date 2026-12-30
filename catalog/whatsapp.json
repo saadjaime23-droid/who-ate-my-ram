@@ -1,0 +1,9 @@
+{
+  "name": "WhatsApp",
+  "match": [
+    "whatsapp.root",
+    "whatsappdesktop",
+    "whatsapp beta"
+  ],
+  "website": "https://web.whatsapp.com"
+}

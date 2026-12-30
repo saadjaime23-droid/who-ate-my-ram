@@ -1,0 +1,81 @@
+{
+  "name": "Tabby",
+  "alternatives": [
+    {
+      "name": "WezTerm",
+      "url": "https://wezterm.org",
+      "source": "https://github.com/wezterm/wezterm",
+      "license": "MIT",
+      "builtWith": "Rust",
+      "os": [
+        "windows",
+        "macos",
+        "linux"
+      ],
+      "note": {
+        "en": "Tabs and splits included. Configured with a Lua file.",
+        "es": "Trae pestañas y divisiones. Se configura con un archivo Lua."
+      }
+    },
+    {
+      "name": "Ghostty",
+      "url": "https://ghostty.org",
+      "source": "https://github.com/ghostty-org/ghostty",
+      "license": "MIT",
+      "builtWith": "Zig, SwiftUI, GTK",
+      "os": [
+        "macos",
+        "linux"
+      ],
+      "note": {
+        "en": "Tabs and splits included. No Windows version.",
+        "es": "Trae pestañas y divisiones. No hay versión para Windows."
+      }
+    },
+    {
+      "name": "Alacritty",
+      "url": "https://alacritty.org",
+      "source": "https://github.com/alacritty/alacritty",
+      "license": "Apache-2.0 or MIT",
+      "builtWith": "Rust",
+      "os": [
+        "windows",
+        "macos",
+        "linux"
+      ],
+      "note": {
+        "en": "No tabs or splits. Pair it with tmux or Zellij.",
+        "es": "Sin pestañas ni divisiones. Úsala con tmux o Zellij."
+      }
+    },
+    {
+      "name": "kitty",
+      "url": "https://sw.kovidgoyal.net/kitty/",
+      "source": "https://github.com/kovidgoyal/kitty",
+      "license": "GPL-3.0",
+      "builtWith": "C, Python",
+      "os": [
+        "macos",
+        "linux"
+      ],
+      "note": {
+        "en": "Tabs and splits included. No Windows version.",
+        "es": "Trae pestañas y divisiones. No hay versión para Windows."
+      }
+    },
+    {
+      "name": "Windows Terminal",
+      "url": "https://github.com/microsoft/terminal",
+      "source": "https://github.com/microsoft/terminal",
+      "license": "MIT",
+      "builtWith": "C++",
+      "os": [
+        "windows"
+      ],
+      "note": {
+        "en": "Already included in Windows 11.",
+        "es": "Ya viene incluida en Windows 11."
+      }
+    }
+  ]
+}

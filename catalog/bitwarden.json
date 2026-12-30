@@ -1,0 +1,22 @@
+{
+  "name": "Bitwarden",
+  "website": "https://vault.bitwarden.com",
+  "alternatives": [
+    {
+      "name": "KeePassXC",
+      "url": "https://keepassxc.org",
+      "source": "https://github.com/keepassxreboot/keepassxc",
+      "license": "GPL-2.0 or GPL-3.0",
+      "builtWith": "C++, Qt",
+      "os": [
+        "windows",
+        "macos",
+        "linux"
+      ],
+      "note": {
+        "en": "Your vault is a file you sync yourself. No shared family vaults.",
+        "es": "Tu bóveda es un archivo que tú sincronizas. Sin bóvedas familiares compartidas."
+      }
+    }
+  ]
+}

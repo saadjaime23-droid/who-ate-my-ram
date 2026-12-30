@@ -1,0 +1,80 @@
+{
+  "name": "Visual Studio Code",
+  "match": [
+    "code",
+    "code-oss",
+    "code - oss",
+    "vscode",
+    "vscodium",
+    "codium",
+    "code - insiders"
+  ],
+  "alternatives": [
+    {
+      "name": "Zed",
+      "url": "https://zed.dev",
+      "source": "https://github.com/zed-industries/zed",
+      "license": "GPL-3.0-or-later",
+      "builtWith": "Rust",
+      "os": [
+        "windows",
+        "macos",
+        "linux"
+      ],
+      "note": {
+        "en": "Closest to VS Code in feel. Far fewer extensions.",
+        "es": "Lo más parecido a VS Code. Tiene muchas menos extensiones."
+      }
+    },
+    {
+      "name": "Kate",
+      "url": "https://kate-editor.org",
+      "source": "https://github.com/KDE/kate",
+      "license": "LGPL-2.0-or-later",
+      "builtWith": "C++, Qt",
+      "os": [
+        "windows",
+        "macos",
+        "linux"
+      ],
+      "note": {
+        "en": "Full editor with language server support. Fewer extensions.",
+        "es": "Editor completo, con soporte de language servers. Menos extensiones."
+      }
+    },
+    {
+      "name": "Helix",
+      "url": "https://helix-editor.com",
+      "source": "https://github.com/helix-editor/helix",
+      "license": "MPL-2.0",
+      "builtWith": "Rust",
+      "terminal": true,
+      "os": [
+        "windows",
+        "macos",
+        "linux"
+      ],
+      "note": {
+        "en": "Keyboard-driven, so expect to learn it from scratch.",
+        "es": "Se maneja con el teclado: hay que aprenderlo desde cero."
+      }
+    },
+    {
+      "name": "Neovim",
+      "url": "https://neovim.io",
+      "source": "https://github.com/neovim/neovim",
+      "license": "Apache-2.0",
+      "builtWith": "C, Lua",
+      "terminal": true,
+      "os": [
+        "windows",
+        "macos",
+        "linux"
+      ],
+      "note": {
+        "en": "Endlessly configurable. Steep learning curve.",
+        "es": "Se configura todo. Cuesta aprenderlo."
+      }
+    }
+  ]
+}

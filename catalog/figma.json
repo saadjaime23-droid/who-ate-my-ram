@@ -1,0 +1,8 @@
+{
+  "name": "Figma",
+  "match": [
+    "figma-linux",
+    "figma beta"
+  ],
+  "website": "https://www.figma.com"
+}
