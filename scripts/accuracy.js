@@ -11,6 +11,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { setTimeout as wait } from 'node:timers/promises';
 import { measure } from '../src/index.js';
+import { scanProcesses } from '../src/scan/index.js';
 import { parseVmStat } from '../src/scan/macos.js';
 
 const { platform } = process;
@@ -39,9 +40,6 @@ function taskManager() {
     const name = exe.replace(/\.exe$/i, '');
     const text = out('powershell.exe', ['-NoProfile', '-Command', `$ErrorActionPreference='SilentlyContinue'; 1..2 | ForEach-Object { $s = (Get-Counter '\\Process(${name}*)\\Working Set - Private').CounterSamples; ($s | Where-Object Status -eq 0 | Measure-Object CookedValue -Sum).Sum; Write-Output ('n ' + @($s).Count + ' good ' + @($s | Where-Object Status -eq 0).Count + ' processes ' + @(Get-Process ${name}).Count) }`]);
     console.log(text.trim().split(/\r?\n/).join(' | '));
-    // The tool also counts the helpers that live in the same folder under other names. This says which ones they are.
-    const folder = path.dirname(path.dirname(path.dirname(browser)));
-    console.log(out('powershell.exe', ['-NoProfile', '-Command', `Get-CimInstance Win32_Process | Where-Object { $_.ExecutablePath -like '${folder}*' } | Group-Object Name | ForEach-Object { "$($_.Name) x$($_.Count) $([math]::Round(($_.Group | Measure-Object PrivatePageCount -Sum).Sum / 1MB)) MB private" }`]).trim().split(/\r?\n/).join(', '));
     return Math.max(...text.split(/\r?\n/).filter((l) => /^\d+$/.test(l.trim())).map(Number));
   }
   if (platform === 'darwin') {
@@ -66,6 +64,11 @@ for (let round = 1; round <= 3; round++) {
   const app = report.apps.find((a) => /chrome|edge|chromium|brave/i.test(a.name));
   if (!app) console.log('Not found. Open apps:', report.apps.slice(0, 6).map((a) => `${a.name} ${mb(a.bytes)} MB`).join(', '));
   const manager = taskManager();
+  if (platform === 'win32') {
+    // Every program that lives with the browser, as the tool reads it a second time, now that the first reading is over.
+    const near = (await scanProcesses()).processes.filter((p) => p.exe.startsWith(path.dirname(browser)) || /google|chrome/i.test(p.label));
+    console.log(near.map((p) => `${p.name} ${p.args.find((a) => /^--(type|utility-sub-type)=/.test(a)) ?? ''} ${p.args.find((a) => a.startsWith('--utility-sub-type=')) ?? ''} ${mb(p.bytes)}`).join('\n'));
+  }
   if (platform === 'win32') { try { out('taskkill', ['/IM', path.basename(browser), '/F', '/T']); } catch { /* some were gone already */ } } else { try { out('/usr/bin/pkill', ['-f', profile]); } catch { /* nothing left */ } }
   await wait(12_000);
   const back = before - inUse();
