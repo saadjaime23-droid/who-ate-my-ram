@@ -102,6 +102,12 @@ Add any of these to the end of the command:
 | `--demo` | An example computer with made-up numbers |
 | `--lang es` | Español |
 
+## Read more
+
+- [Which apps use Electron, and how to check yours](https://saadjaime23-droid.github.io/who-ate-my-ram/which-apps-use-electron/)
+- [Lighter alternatives to Electron apps](https://saadjaime23-droid.github.io/who-ate-my-ram/electron-app-alternatives/)
+- [Why Discord uses so much RAM, and what to do](https://saadjaime23-droid.github.io/who-ate-my-ram/why-discord-uses-so-much-ram/)
+
 ## Add an app in two minutes
 
 The catalog is one small JSON file per app in [`catalog/`](catalog). You do not need to know JavaScript.

@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <a href="https://saadjaime23-droid.github.io/who-ate-my-ram/?lang=es">Prueba la demostración en tu navegador</a> &nbsp; | &nbsp; <a href="README.md">Read in English</a>
+  <a href="https://saadjaime23-droid.github.io/who-ate-my-ram/es/">Prueba la demostración en tu navegador</a> &nbsp; | &nbsp; <a href="README.md">Read in English</a>
 </p>
 
 ```sh
@@ -72,6 +72,12 @@ Slack, Discord, Teams, Notion, VS Code, Spotify y WhatsApp para Windows corren s
 Cuenta la memoria que solo esa app ocupa, que es lo que recuperas al cerrarla. En Linux cerramos apps reales y comparamos con lo que liberó el sistema: la diferencia fue de 2 a 4 MB en nueve pruebas.
 
 **Lo que falta comprobar:** las [pruebas automáticas](https://github.com/saadjaime23-droid/who-ate-my-ram/actions/workflows/test.yml) la corren en Windows, macOS y Linux, pero nadie ha repetido ese experimento en Windows o macOS con apps de todos los días abiertas. Si tus números se ven mal, [avísanos](https://github.com/saadjaime23-droid/who-ate-my-ram/issues/new?template=wrong-number.yml).
+
+## Para leer más
+
+- [Qué apps usan Electron y cómo saber si la tuya lo usa](https://saadjaime23-droid.github.io/who-ate-my-ram/es/que-apps-usan-electron/)
+- [Alternativas ligeras a las apps de Electron](https://saadjaime23-droid.github.io/who-ate-my-ram/es/alternativas-a-apps-electron/)
+- [Por qué Discord consume mucha RAM y qué puedes hacer](https://saadjaime23-droid.github.io/who-ate-my-ram/es/por-que-discord-consume-mucha-ram/)
 
 ## Agregar una app
 

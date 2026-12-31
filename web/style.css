@@ -164,6 +164,7 @@ h2 { font-size: clamp(26px, 3vw, 36px); font-weight: 800; font-stretch: 120%; li
 .compare td, .compare th { padding: 7px 0; border-bottom: 1px solid var(--line); }
 .compare td + td, .compare th + th { text-align: right; padding-left: 14px; font-variant-numeric: tabular-nums; }
 .actions { display: flex; flex-wrap: wrap; gap: 12px 18px; align-items: center; }
+.reads { margin-top: 64px; } .reads ul { margin: 0; padding-left: 22px; } .reads li { margin-bottom: 8px; } .reads a { font-weight: 600; text-underline-offset: 3px; }
 footer { margin-top: 64px; padding-top: 18px; border-top: 1px solid var(--line); color: var(--ink-soft); font-size: 15px; display: grid; gap: 4px; }
 
 .bar { position: fixed; inset: auto 0 0; background: var(--board); color: var(--on-board); padding: 14px 28px; display: flex; justify-content: center; align-items: center; gap: 12px 28px; flex-wrap: wrap; font-size: 20px; font-weight: 650; }

@@ -1,0 +1,37 @@
+/* The pages that are read instead of used. Colours and type come from web/style.css. */
+.page .top { position: static; } .page .top a { text-decoration: none; } .page .tools a { padding: 8px 0; text-decoration: underline; text-underline-offset: 3px; }
+.page .brand img { display: block; }
+.page { background: var(--wall); }
+.page .top { max-width: none; background: var(--bag); padding-inline: max(28px, calc((100vw - 1160px) / 2)); }
+.page .wall { background: var(--bag); padding-top: 18px; border-bottom: 26px solid var(--floor); }
+.page .wall .wrap { display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: 48px; align-items: end; }
+.page .wall .wrap > div { padding-bottom: 40px; }
+.page .wall svg { width: 260px; height: auto; display: block; overflow: visible; margin-bottom: -8px; }
+.page .lead { font-size: 21px; line-height: 1.45; max-width: 56ch; margin: 0; }
+.page article { max-width: 856px; padding-top: 22px; padding-bottom: 70px; }
+.page article h2 { margin: 54px 0 12px; scroll-margin-top: 20px; }
+.page article p { margin: 0 0 14px; max-width: 66ch; }
+.page article :is(ol, ul) { margin: 0 0 16px; padding-left: 24px; max-width: 66ch; } .page article li { margin-bottom: 9px; }
+.page article a { text-underline-offset: 3px; }
+.page article :not(.command) > code { background: var(--bag-light); border: 1px solid var(--line); border-radius: 4px; padding: 1px 6px; font: 15px/1.4 ui-monospace, 'Cascadia Code', Menlo, Consolas, monospace; overflow-wrap: anywhere; }
+.page .command { margin: 14px 0; width: 100%; } .page .command code { flex: 1; min-width: 0; font-size: 15px; white-space: pre-wrap; overflow-wrap: anywhere; } .page .command button { flex: none; min-width: 88px; }
+.small { font-size: 15px; color: var(--ink-soft); }
+.scroll { overflow-x: auto; margin: 0 0 18px; }
+.page table { border-collapse: collapse; width: 100%; line-height: 1.4; }
+.page :is(td, th) { text-align: left; vertical-align: top; padding: 11px 18px 11px 0; border-bottom: 1px solid var(--line); }
+.page thead th { font-size: 15px; font-weight: 600; color: var(--ink-soft); }
+.page tbody th { font-weight: 650; min-width: 118px; }
+.page article ul.names { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 22px; max-width: none; margin: 16px 0; } .page .names li { margin: 0; }
+@media (max-width: 760px) {
+  .page .top { padding-inline: 18px; }
+  .page .wall { padding-top: 0; border-bottom-width: 18px; }
+  .page .wall .wrap { grid-template-columns: minmax(0, 1fr); gap: 0; } .page .wall .wrap > div { padding-bottom: 8px; }
+  .page .wall svg { width: 150px; }
+  .page .lead { font-size: 18px; }
+  .page .command { flex-direction: column; } .page .command button { min-height: 44px; }
+  .page article h2 { margin-top: 42px; }
+  .swap thead { display: none; }
+  .swap tr { display: block; padding: 12px 0; border-bottom: 1px solid var(--line); }
+  .page .swap :is(td, th) { display: block; border: 0; padding: 2px 0; }
+  .swap th { font-size: 19px; } .swap td:not(:last-child) { color: var(--ink-soft); font-size: 15px; } .swap td:not(:last-child)::before { content: attr(data-is) ': '; }
+}

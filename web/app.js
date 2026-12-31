@@ -5,6 +5,8 @@ import { creature, lineup } from './suspects.js';
 
 const REPO = 'https://github.com/saadjaime23-droid/who-ate-my-ram';
 const demo = globalThis.WHO_ATE_MY_RAM_DEMO ?? null;
+/** Only on the published demo: the pages around it. */
+const reading = globalThis.WHO_ATE_MY_RAM_READING ?? null;
 const query = new URLSearchParams(location.search);
 const token = query.get('token') ?? '';
 const $ = (sel, root = document) => root.querySelector(sel);
@@ -16,7 +18,7 @@ const remember = {
 };
 
 const state = {
-  lang: pickLanguage(query.get('lang') ?? remember.get('lang') ?? navigator.language),
+  lang: pickLanguage(query.get('lang') ?? (reading && /\/es\/(index\.html)?$/.test(location.pathname) ? 'es' : null) ?? remember.get('lang') ?? navigator.language),
   report: null,
   before: null,
   closed: new Set(),
@@ -165,6 +167,7 @@ ${drawLegend()}</section></div>
 <ul class="apps">${visible.map((a) => drawApp(a, report.apps[0].bytes)).join('')}</ul>
 ${rest > 0 ? `<p><button type="button" class="link" id="show-all">${t().showMore(rest)}</button></p>` : ''}</section>
 ${drawBefore()}
+${reading ? `<nav class="reads"><h2>${reading[state.lang].title}</h2><ul>${reading[state.lang].links.map(([url, name]) => `<li><a href="${url}">${esc(name)}</a></li>`).join('')}</ul></nav>` : ''}
 <footer><span>${t().how}: ${t().method[report.method]}</span>${demo ? '' : `<span>${t().local}</span>`}<span><a href="${REPO}" target="_blank" rel="noreferrer">${t().project}</a></span></footer></div></div>`;
 
   if (state.first) {
@@ -306,6 +309,8 @@ document.addEventListener('click', async (e) => {
   if (lang) {
     state.lang = lang.dataset.lang;
     remember.set('lang', state.lang);
+    // On the published demo the address follows the language, so that a copied link opens in it.
+    if (reading && location.origin === new URL(reading.site).origin) history.replaceState(null, '', new URL(state.lang === 'es' ? 'es/' : './', reading.site).pathname);
     return draw();
   }
   const toggle = e.target.closest('.toggle');

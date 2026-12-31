@@ -1,6 +1,6 @@
 {
   "name": "who-ate-my-ram",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "See which apps are eating your RAM, which ones carry a whole browser inside, and what to use instead. One command, nothing to install, nothing leaves your computer.",
   "type": "module",
   "bin": { "who-ate-my-ram": "bin/who-ate-my-ram.js" },
@@ -16,7 +16,7 @@
   },
   "keywords": ["ram", "memory", "memory-usage", "ram-usage", "task-manager", "electron", "electron-alternatives", "lightweight", "native-apps", "system-monitor", "webview2", "chromium", "cli", "windows", "macos", "linux"],
   "repository": { "type": "git", "url": "git+https://github.com/saadjaime23-droid/who-ate-my-ram.git" },
-  "homepage": "https://github.com/saadjaime23-droid/who-ate-my-ram#readme",
+  "homepage": "https://saadjaime23-droid.github.io/who-ate-my-ram/",
   "bugs": "https://github.com/saadjaime23-droid/who-ate-my-ram/issues",
   "license": "MIT"
 }
