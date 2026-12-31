@@ -2,7 +2,7 @@
 
 ## 0.3.1
 
-Fixes a report that opened empty: 0.3.0 did not hand one of its own files to the browser. The tests now open every file the report needs.
+Fixes a report that opened empty: 0.3.0 did not hand one of its own files to the browser. The tests now open every file the report needs. In a narrow window, the button at the top no longer covers the title.
 
 The steps say what to do when `npx` is not found, and how to install Node.js on Arch Linux.
 

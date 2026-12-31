@@ -63,6 +63,7 @@ html, body { overflow-x: clip; }
 .intro { position: relative; z-index: 2; max-width: 760px; pointer-events: none; }
 .intro > * { pointer-events: auto; width: fit-content; }
 .intro h1, .intro .lead { max-width: 100%; }
+@media (min-width: 761px) and (max-width: 1160px) { .intro .lead { max-width: 62vw; } }
 .lineup { width: 100%; height: auto; display: block; overflow: visible; font-family: 'Instrument Sans', system-ui, sans-serif; }
 .wide:has(.lineup) { margin-top: calc(-1 * var(--lift)); }
 .wall-line { stroke: var(--wall-line); }
@@ -202,8 +203,10 @@ dialog label { display: inline-flex; gap: 10px; align-items: center; margin: 16p
 
 @media (max-width: 760px) {
   .top, .wrap { padding-inline: 18px; }
+  /* The header takes its own space here: with the button it can need two rows. */
+  .top { position: static; background: var(--wall); gap: 6px 20px; padding-block: 16px 14px; }
   .wide { display: none; } .narrow { display: block; }
-  .wall { padding-top: 78px; }
+  .wall { padding-top: 1px; }
   .narrow:has(.lineup) { margin-top: 14px; }
   .command code { flex: 1; min-width: 0; font-size: 15px; padding-inline: 14px; white-space: normal; overflow-wrap: anywhere; }
   .after, .more { grid-template-columns: minmax(0, 1fr); }
