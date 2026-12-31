@@ -180,7 +180,7 @@ ${head({ lang, id: p.id, title, about })}
 <div class="wall"><div class="wrap"><div><h1 class="long">${esc(title)}</h1><p class="lead">${esc(intro)}</p></div><svg viewBox="-60 -112 120 116" aria-hidden="true">${creature({ name: p.suspect, kind: 'web' }, { h: 92, uid: 'one' })}</svg></div></div>
 <article class="wrap">
 ${body({ catalog, to })}
-<nav class="reads"><h2>${w.more}</h2><ul>${PAGES.filter((x) => x !== p).map((x) => `<li>${link(to(x.id), x[lang].title)}</li>`).join('')}</ul></nav>
+<nav class="reads" aria-labelledby="reads"><h2 id="reads">${w.more}</h2><ul>${PAGES.filter((x) => x !== p).map((x) => `<li>${link(to(x.id), x[lang].title)}</li>`).join('')}</ul></nav>
 <footer><span>${w.updated(day(p.date, lang))} ${link(`${REPO}/issues/new/choose`, w.wrong)}</span><span>${link(REPO, w.star)}</span></footer>
 </article>
 </main>

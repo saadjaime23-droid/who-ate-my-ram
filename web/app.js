@@ -167,7 +167,7 @@ ${drawLegend()}</section></div>
 <ul class="apps">${visible.map((a) => drawApp(a, report.apps[0].bytes)).join('')}</ul>
 ${rest > 0 ? `<p><button type="button" class="link" id="show-all">${t().showMore(rest)}</button></p>` : ''}</section>
 ${drawBefore()}
-${reading ? `<nav class="reads"><h2>${reading[state.lang].title}</h2><ul>${reading[state.lang].links.map(([url, name]) => `<li><a href="${url}">${esc(name)}</a></li>`).join('')}</ul></nav>` : ''}
+${reading ? `<nav class="reads" aria-labelledby="reads"><h2 id="reads">${reading[state.lang].title}</h2><ul>${reading[state.lang].links.map(([url, name]) => `<li><a href="${url}">${esc(name)}</a></li>`).join('')}</ul></nav>` : ''}
 <footer><span>${t().how}: ${t().method[report.method]}</span>${demo ? '' : `<span>${t().local}</span>`}<span><a href="${REPO}" target="_blank" rel="noreferrer">${t().project}</a></span></footer></div></div>`;
 
   if (state.first) {
