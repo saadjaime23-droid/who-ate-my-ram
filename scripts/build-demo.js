@@ -54,6 +54,8 @@ export function files() {
   out.set('assets/style.css', `${read('style.css')}\n${fs.readFileSync(new URL('page.css', import.meta.url), 'utf8')}`);
   out.set('sitemap.xml', sitemap());
   out.set(`${KEY}.txt`, KEY);
+  // Google Search Console checks this file to know who owns the site. Keep it.
+  out.set('google08c8985f578916e9.html', 'google-site-verification: google08c8985f578916e9.html');
   return out;
 }
 

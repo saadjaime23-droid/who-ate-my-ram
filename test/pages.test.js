@@ -21,6 +21,7 @@ test('Every page exists in both languages, points at the other one and is in the
   }
   assert.deepEqual([...site.get('sitemap.xml').matchAll(/<loc>(.*?)<\/loc>/g)].map(([, url]) => fileOf(url)).sort(), pages.map(([name]) => name).sort());
   assert.equal(site.get(`${KEY}.txt`), KEY);
+  assert.match(site.get('google08c8985f578916e9.html'), /^google-site-verification: /);
 });
 
 test('Links between pages lead somewhere, also the ones to a part of a page', () => {
