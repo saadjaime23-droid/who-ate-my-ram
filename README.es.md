@@ -77,4 +77,4 @@ Cuenta la memoria que solo esa app ocupa, que es lo que recuperas al cerrarla. E
 
 El catálogo es un archivo JSON pequeño por app en [`catalog/`](catalog). [CONTRIBUTING.md](CONTRIBUTING.md) explica cómo. Puedes escribir en español.
 
-Hecho con ayuda de IA (Claude). Licencia MIT.
+Hecho con ayuda de IA. Licencia MIT.

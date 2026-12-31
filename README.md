@@ -141,6 +141,6 @@ Electron lets small teams ship on three systems at once, and many of these apps 
 
 ## About
 
-Built with help from AI (Claude). The accuracy table comes from running the tool, and every alternative's license and framework was checked in its own repository.
+Built with help from AI. The accuracy table comes from running the tool, and every alternative's license and framework was checked in its own repository.
 
 MIT licensed. The typefaces, [Anybody](https://github.com/Etcetera-Type-Co/Anybody) and [Instrument Sans](https://github.com/Instrument/instrument-sans), are under the SIL Open Font License.
