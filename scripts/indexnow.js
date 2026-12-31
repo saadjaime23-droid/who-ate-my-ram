@@ -18,7 +18,7 @@ if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
   if (!urlList.length) {
     console.log('Nothing changed in the last days.');
   } else {
-    const res = await fetch('pi.indexnow.org/indexnow', {
+    const res = await fetch('https://api.indexnow.org/indexnow', {
       method: 'POST',
       headers: { 'content-type': 'application/json; charset=utf-8' },
       body: JSON.stringify({ host: new URL(SITE).host, key: KEY, keyLocation: `${SITE}${KEY}.txt`, urlList }),

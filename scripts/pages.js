@@ -9,7 +9,7 @@ export const homePath = (lang) => (lang === 'es' ? 'es/' : '');
 
 /** Lists every Electron app that is installed. A test runs them. */
 export const FIND = {
-  windows: 'Get-ChildItem $env:LOCALAPPDATA, $env:ProgramFiles -Recurse -Filter app.asar -ErrorAction SilentlyContinue | ForEach-Object FullName',
+  windows: 'Get-ChildItem $env:LOCALAPPDATA, $env:ProgramFiles -Recurse -Depth 4 -Filter app.asar -ErrorAction SilentlyContinue | ForEach-Object FullName',
   macos: 'ls -d /Applications/*.app/Contents/Frameworks/Electron\\ Framework.framework',
   linux: 'ls /opt/*/resources/app.asar /usr/lib/*/resources/app.asar /usr/share/*/resources/app.asar 2>/dev/null',
 };
