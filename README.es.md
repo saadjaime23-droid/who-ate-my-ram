@@ -12,6 +12,11 @@
   <a href="https://saadjaime23-droid.github.io/who-ate-my-ram/es/">Prueba la demostración en tu navegador</a> &nbsp; | &nbsp; <a href="README.md">Read in English</a>
 </p>
 
+<p align="center">
+  <a href="https://www.npmjs.com/package/who-ate-my-ram"><img src="https://img.shields.io/npm/v/who-ate-my-ram?label=npm&color=e2591b" alt="Versión en npm"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-2f6fde" alt="Licencia MIT"></a>
+</p>
+
 ```sh
 npx who-ate-my-ram
 ```
@@ -81,5 +86,7 @@ Cuenta la memoria que solo esa app ocupa, que es lo que recuperas al cerrarla. E
 ## Agregar una app
 
 El catálogo es un archivo JSON pequeño por app en [`catalog/`](catalog). [CONTRIBUTING.md](CONTRIBUTING.md) explica cómo. Puedes escribir en español.
+
+Si te descubrió una sorpresa en tu computadora, una estrella ayuda a que otros la encuentren.
 
 Hecho con ayuda de IA. Licencia MIT.

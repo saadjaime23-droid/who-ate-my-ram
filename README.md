@@ -12,6 +12,11 @@
   <a href="https://saadjaime23-droid.github.io/who-ate-my-ram/">Try the demo in your browser</a> &nbsp; | &nbsp; <a href="README.es.md">Leer en español</a>
 </p>
 
+<p align="center">
+  <a href="https://www.npmjs.com/package/who-ate-my-ram"><img src="https://img.shields.io/npm/v/who-ate-my-ram?label=npm&color=e2591b" alt="Version on npm"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-2f6fde" alt="MIT license"></a>
+</p>
+
 ```sh
 npx who-ate-my-ram
 ```
@@ -145,6 +150,8 @@ This one is for the question "which app should I replace, and with what?"
 Electron lets small teams ship on three systems at once, and many of these apps would not exist without it. Memory is also there to be used: if your computer feels fine, change nothing.
 
 ## About
+
+If it found a surprise on your computer, a star helps other people find the tool.
 
 Built with help from AI. The accuracy table comes from running the tool, and every alternative's license and framework was checked in its own repository.
 

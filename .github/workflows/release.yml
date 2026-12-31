@@ -17,4 +17,7 @@ jobs:
           node-version: 24
           registry-url: https://registry.npmjs.org
       - run: npm test
-      - run: npm publish
+      # A version that is already on npm cannot be published twice, so skip it instead of failing.
+      - run: |
+          name=$(node -p "require('./package.json').name"); version=$(node -p "require('./package.json').version")
+          if npm view "$name@$version" version 2>/dev/null | grep -qx "$version"; then echo "$version is already on npm"; else npm publish; fi
