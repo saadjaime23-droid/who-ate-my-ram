@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.3.1
+
+Fixes a report that opened empty: 0.3.0 did not hand one of its own files to the browser. The tests now open every file the report needs.
+
+The steps say what to do when `npx` is not found, and how to install Node.js on Arch Linux.
+
 ## 0.3.0
 
 On npm: `npx who-ate-my-ram` is all you type, and Git is not needed any more.

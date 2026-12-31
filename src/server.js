@@ -7,7 +7,8 @@ import { fileURLToPath } from 'node:url';
 
 const WEB = fileURLToPath(new URL('../web/', import.meta.url));
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.svg': 'image/svg+xml', '.woff2': 'font/woff2' };
-const FILES = new Set(['index.html', 'app.js', 'stick.js', 'card.js', 'strings.js', 'style.css', 'icon.svg', 'fonts/anybody.woff2', 'fonts/instrument-sans.woff2']);
+/** Everything in web/ that a page can load. Read from the folder, so a new file cannot be forgotten. */
+const FILES = new Set([...fs.readdirSync(WEB), ...fs.readdirSync(path.join(WEB, 'fonts')).map((f) => `fonts/${f}`)].filter((f) => TYPES[path.extname(f)]));
 
 /** The only file this tool ever writes, and only when you press "Save as my before". */
 export const beforeFile = () => {

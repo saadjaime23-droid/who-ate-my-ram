@@ -95,7 +95,7 @@ export const STRINGS = {
           ['Call the suspects', 'Go back to Terminal and paste this. The first time it asks if it can download the program: type y and press Enter.', [COMMAND]],
         ],
         linux: [
-          ['Install Node.js', 'On Ubuntu, Linux Mint or Debian, open a terminal and paste the first line. The second one has to answer 18 or more.', ['sudo apt install -y nodejs npm', 'node --version'], 'On other systems, use their own package manager. If your version is too old, get a newer one from the Node.js page.', [['Node.js', 'https://nodejs.org/en/download']]],
+          ['Install Node.js', 'On Ubuntu, Linux Mint or Debian, open a terminal and paste the first line. The second one has to answer 18 or more.', ['sudo apt install -y nodejs npm', 'node --version'], 'On Arch Linux it is sudo pacman -S nodejs npm. On other systems, use their own package manager. If your version is too old, get a newer one from the Node.js page.', [['Node.js', 'https://nodejs.org/en/download']]],
           ['Call the suspects', 'Paste this. The first time it asks if it can download the program: type y and press Enter.', [COMMAND]],
         ],
       },
@@ -202,7 +202,7 @@ export const STRINGS = {
           ['Llama a los sospechosos', 'Regresa a Terminal y pega esto. La primera vez pregunta si puede descargar el programa: escribe y, y presiona Enter.', [COMMAND]],
         ],
         linux: [
-          ['Instala Node.js', 'En Ubuntu, Linux Mint o Debian, abre una terminal y pega la primera línea. La segunda tiene que contestar 18 o más.', ['sudo apt install -y nodejs npm', 'node --version'], 'En otros sistemas, usa su propio gestor de paquetes. Si tu versión es muy vieja, consigue una más nueva en la página de Node.js.', [['Node.js', 'https://nodejs.org/en/download']]],
+          ['Instala Node.js', 'En Ubuntu, Linux Mint o Debian, abre una terminal y pega la primera línea. La segunda tiene que contestar 18 o más.', ['sudo apt install -y nodejs npm', 'node --version'], 'En Arch Linux es sudo pacman -S nodejs npm. En otros sistemas, usa su propio gestor de paquetes. Si tu versión es muy vieja, consigue una más nueva en la página de Node.js.', [['Node.js', 'https://nodejs.org/en/download']]],
           ['Llama a los sospechosos', 'Pega esto. La primera vez pregunta si puede descargar el programa: escribe y, y presiona Enter.', [COMMAND]],
         ],
       },

@@ -21,7 +21,7 @@
 npx who-ate-my-ram
 ```
 
-No hay nada más que instalar. Necesitas [Node.js](https://nodejs.org) 18 o más nuevo, en Windows, macOS o Linux.
+No hay nada más que instalar. Necesitas [Node.js](https://nodejs.org) 18 o más nuevo, en Windows, macOS o Linux. Si contesta que no encuentra `npx`, lo que falta es Node.js.
 
 <details>
 <summary><b>¿Primera vez? Paso a paso</b></summary>
@@ -40,7 +40,7 @@ No hay nada más que instalar. Necesitas [Node.js](https://nodejs.org) 18 o más
 
 **Ubuntu, Linux Mint o Debian**
 
-1. Abre una terminal y pega `sudo apt install -y nodejs npm`. Luego `node --version` tiene que contestar 18 o más.
+1. Abre una terminal y pega `sudo apt install -y nodejs npm`. Luego `node --version` tiene que contestar 18 o más. En Arch Linux es `sudo pacman -S nodejs npm`.
 2. Pega el comando de arriba.
 
 El reporte se abre en tu navegador. Al terminar, regresa a la ventana y presiona Ctrl+C.
