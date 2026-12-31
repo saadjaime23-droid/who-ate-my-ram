@@ -34,7 +34,13 @@ function inUse() {
 /** What the task manager of the system says for the same processes, added up by hand. */
 function taskManager() {
   const exe = path.basename(browser);
-  if (platform === 'win32') return Number(out('powershell.exe', ['-NoProfile', '-Command', `(Get-Counter '\\Process(${exe.replace(/\.exe$/i, '')}*)\\Working Set - Private').CounterSamples | Measure-Object CookedValue -Sum | ForEach-Object Sum`]).trim());
+  if (platform === 'win32') {
+    // The performance counters behind Task Manager, asked twice: a process that ends in between spoils a reading.
+    const name = exe.replace(/\.exe$/i, '');
+    const text = out('powershell.exe', ['-NoProfile', '-Command', `$ErrorActionPreference='SilentlyContinue'; 1..2 | ForEach-Object { $s = (Get-Counter '\\Process(${name}*)\\Working Set - Private').CounterSamples; ($s | Where-Object Status -eq 0 | Measure-Object CookedValue -Sum).Sum; Write-Output ('n ' + @($s).Count + ' good ' + @($s | Where-Object Status -eq 0).Count + ' processes ' + @(Get-Process ${name}).Count) }`]);
+    console.log(text.trim().split(/\r?\n/).join(' | '));
+    return Math.max(...text.split(/\r?\n/).filter((l) => /^\d+$/.test(l.trim())).map(Number));
+  }
   if (platform === 'darwin') {
     const pids = out('/usr/bin/pgrep', ['-f', path.dirname(path.dirname(path.dirname(browser)))]).trim().split('\n');
     return pids.reduce((sum, pid) => {
@@ -60,7 +66,7 @@ for (let round = 1; round <= 3; round++) {
   if (platform === 'win32') { try { out('taskkill', ['/IM', path.basename(browser), '/F', '/T']); } catch { /* some were gone already */ } } else { try { out('/usr/bin/pkill', ['-f', profile]); } catch { /* nothing left */ } }
   await wait(12_000);
   const back = before - inUse();
-  rows.push({ round, app: app?.name, processes: app?.processes?.length ?? app?.count ?? null, tool: mb(app?.bytes ?? 0), taskManager: manager === null ? null : mb(manager), systemGotBack: mb(back) });
+  rows.push({ round, app: app?.name, processes: app?.processes ?? null, tool: mb(app?.bytes ?? 0), taskManager: manager === null ? null : mb(manager), systemGotBack: mb(back) });
   console.log(JSON.stringify(rows.at(-1)));
   try { fs.rmSync(profile, { recursive: true, force: true, maxRetries: 5, retryDelay: 500 }); } catch { /* the browser may still be letting go of a file */ }
 }
