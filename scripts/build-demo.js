@@ -15,6 +15,7 @@ const wrap = (code, names) => `const {${names}} = (() => {${plain(code)}\nreturn
 const js = [
   wrap(read('strings.js'), 'COMMAND, STRINGS, headline, pickLanguage, size, title, whole'),
   wrap(read('stick.js'), 'COLORS, allocate, stickSvg'),
+  wrap(read('suspects.js'), 'creature, lineup, outline, seedOf, wallStep'),
   wrap(read('card.js'), 'cardSvg'),
   `(() => {${plain(read('app.js'))}})();`,
 ].join('\n');

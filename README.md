@@ -5,7 +5,7 @@
 </p>
 
 <p align="center">
-  <img src="docs/demo.gif" width="820" alt="The report draws your memory as a RAM stick. Ticking Visual Studio Code and Slack frees 2.9 GB, and opening Visual Studio Code lists lighter editors.">
+  <img src="docs/demo.gif" width="820" alt="A police line-up of open apps, drawn as creatures as tall as the memory they ate. Eight of them wear glasses and a fake moustache. Sending three home gives 4.0 GB back.">
 </p>
 
 <p align="center">
@@ -24,12 +24,23 @@ Slack, Discord, Teams, Notion, VS Code, Spotify and WhatsApp for Windows each ru
 
 This tool adds the pieces up and shows you one number per app.
 
-- **Your memory as a RAM stick.** 512 squares, each one a slice of what you have installed.
-- **Browsers in disguise.** It looks at the files each app ships to find Electron, CEF and Qt WebEngine, and it charges WebView2 and WebKit to the app that opened them.
-- **What you would get back.** Tick apps and watch the squares empty.
-- **Something else to use.** Open source alternatives that do not carry a browser, for the system you are on, with the catch written next to each one.
+- **A line-up of suspects.** Every open app becomes a creature, as tall as the memory it ate. Glasses and a fake moustache mean it is a browser in disguise.
+- **Browsers found by their files.** It looks at what each app ships to find Electron, CEF and Qt WebEngine, and it charges WebView2 and WebKit to the app that opened them.
+- **What you would get back.** Send suspects home and watch your memory empty.
 - **Before and after.** Save today's numbers, change something, measure again.
 - **An image to share.** With your app names, or without them.
+
+<p align="center">
+  <img src="docs/stick.png" width="820" alt="Your memory drawn as a RAM stick with 512 squares. Orange squares are apps on a browser engine, blue ones are browsers, gray is the system and dark is free.">
+</p>
+
+It also tells you what else you could use: open source alternatives that do not carry a browser, for the system you are on, with the catch written next to each one.
+
+<p align="center">
+  <img src="docs/options.png" width="820" alt="Visual Studio Code uses 1.7 GB. The report suggests Zed, Kate, Helix and Neovim, and says what you lose with each.">
+</p>
+
+<p align="center"><sub>The pictures show an example computer with made-up numbers.</sub></p>
 
 ## Is it safe to run?
 

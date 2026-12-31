@@ -48,9 +48,9 @@ export function allocate(report) {
 
 /**
  * @param {object} report
- * @param {{perRow?: 4|8, label?: (run) => string|null, silk?: string, ink?: string, title?: string}} options
+ * @param {{perRow?: 4|8, label?: (run) => string|null, silk?: string, ink?: string, title?: string, uid?: string}} options
  */
-export function stickSvg(report, { perRow = 8, label = (r) => r.name ?? null, silk = '', ink = '#3A0F20', title = '' } = {}) {
+export function stickSvg(report, { perRow = 8, label = (r) => r.name ?? null, silk = '', ink = '#3A0F20', title = '', uid = 'm' } = {}) {
   const { runs } = allocate(report);
   const rows = 8 / perRow;
   const chip = 129;
@@ -64,7 +64,7 @@ export function stickSvg(report, { perRow = 8, label = (r) => r.name ?? null, si
   const rowStep = chip + gap;
   const pinsTop = chipTop + rowStep * rows - gap + 40;
   const boardBottom = pinsTop + 26;
-  const height = boardBottom + 2;
+  const height = boardBottom + 7;
   const inner = 7;
   const step = (chip - inner * 2 + 2) / 8;
   const cell = step - 2;
@@ -91,10 +91,12 @@ export function stickSvg(report, { perRow = 8, label = (r) => r.name ?? null, si
   const chips = [];
   const legs = [];
   const traces = [];
+  const parts = []; // the tiny capacitors
   for (let c = 0; c < 8; c++) {
     const x = side + (c % perRow) * pitch;
     const y = chipTop + Math.floor(c / perRow) * rowStep;
     chips.push(`<rect x="${x}" y="${y}" width="${chip}" height="${chip}" rx="5"/>`);
+    for (const dx of [20, 58, 96]) parts.push([x + dx, y + chip + 13]);
     for (let i = 0; i < 9; i++) {
       const lx = x + 11 + i * 12.6;
       legs.push(`M${n(lx)} ${y - 5}h5v5h-5zM${n(lx)} ${y + chip}h5v5h-5z`);
@@ -113,7 +115,7 @@ export function stickSvg(report, { perRow = 8, label = (r) => r.name ?? null, si
       hit += `M${n(x - 1)} ${n(y - 1)}h${n(step)}v${n(step)}h-${n(step)}z`;
       d += `<rect x="${n(x)}" y="${n(y)}" width="${n(cell)}" height="${n(cell)}" rx="1.5"/>`;
     }
-    const fill = run.kind === 'reserved' ? 'url(#hatch)' : COLORS[run.kind];
+    const fill = run.kind === 'reserved' ? `url(#hatch-${uid})` : COLORS[run.kind];
     cells.push(`<g class="run run-${run.kind}" style="--r:${runs.indexOf(run)}" data-run="${esc(run.id)}" fill="${fill}">${d}<path d="${hit}" fill="none" pointer-events="all"/></g>`);
 
     // A name goes above the board only when it fits over the app's own squares.
@@ -137,14 +139,15 @@ export function stickSvg(report, { perRow = 8, label = (r) => r.name ?? null, si
     width,
     height,
     svg: `<svg class="stick" viewBox="0 0 ${n(width)} ${n(height)}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${esc(title)}">
-<defs><pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="5" fill="${COLORS.chip}"/><rect width="1.6" height="5" fill="#46524F"/></pattern></defs>
-<path d="${board}" fill="${COLORS.board}"/>
+<defs><pattern id="hatch-${uid}" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="5" fill="${COLORS.chip}"/><rect width="1.6" height="5" fill="#46524F"/></pattern>
+<linearGradient id="pcb-${uid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#15805F"/><stop offset=".5" stop-color="${COLORS.board}"/><stop offset="1" stop-color="#094332"/></linearGradient><linearGradient id="gold-${uid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F6D77F"/><stop offset=".55" stop-color="${COLORS.gold}"/><stop offset="1" stop-color="#A87A20"/></linearGradient><linearGradient id="gloss-${uid}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".2"/><stop offset=".42" stop-color="#fff" stop-opacity=".05"/><stop offset=".43" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>
+<path d="${board}" fill="#062B20" transform="translate(0 5)"/><path d="${board}" fill="url(#pcb-${uid})"/><path d="M8 ${boardTop + 1.2}H${n(width - 8)}" stroke="#5CC9A5" stroke-width="2.400" stroke-linecap="round"/>
 <path d="${traces.join('')}" stroke="${COLORS.trace}" stroke-width="2" fill="none"/>
 <path d="${legs.join('')}" fill="#AEB8B2"/>
-<path d="${pins.join('')}" fill="${COLORS.gold}"/>
-<g fill="${COLORS.chip}">${chips.join('')}</g>
+<path d="${pins.join('')}" fill="url(#gold-${uid})"/><path d="${parts.map(([x, y]) => `M${n(x)} ${n(y)}h13v7h-13z`).join('')}" fill="#C9B79A"/><path d="${parts.map(([x, y]) => `M${n(x)} ${n(y)}h3v7h-3zM${n(x + 10)} ${n(y)}h3v7h-3z`).join('')}" fill="#E9EEEA"/>
+<g fill="#04100C" opacity=".45" transform="translate(2 4)">${chips.join('')}</g><g fill="${COLORS.chip}">${chips.join('')}</g>
 <text class="silk" x="${side}" y="${boardTop + 15}" fill="#CFE6DC" font-size="11">${esc(silk)}</text>
-<g class="cells">${cells.join('')}</g>
+<g class="cells">${cells.join('')}</g><g fill="url(#gloss-${uid})" pointer-events="none">${chips.join('')}</g>
 <g class="tags" font-size="15.5" font-weight="600">${labels.join('')}</g>
 </svg>`,
   };

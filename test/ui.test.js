@@ -9,7 +9,8 @@ import { serve } from '../src/server.js';
 import { renderText } from '../src/terminal.js';
 import { allocate, stickSvg } from '../web/stick.js';
 import { cardSvg } from '../web/card.js';
-import { STRINGS, size, title } from '../web/strings.js';
+import { creature, lineup } from '../web/suspects.js';
+import { STRINGS, size, title, whole } from '../web/strings.js';
 
 test('Every square belongs to exactly one thing', () => {
   const { runs } = allocate(sampleReport());
@@ -85,4 +86,21 @@ test('The local server only answers its own page', async (t) => {
   assert.ok(JSON.parse((await ask('/api/report?fresh', { headers: auth })).body).before.apps.length > 0);
   assert.equal((await ask('/api/before', { method: 'DELETE', headers: auth })).status, 204);
   assert.ok(!fs.existsSync(file));
+});
+
+test('the line-up is drawn to scale, and only browsers in disguise wear the disguise', () => {
+  const report = sampleReport();
+  const { svg } = lineup(report, { fmt: size, whole });
+  const heights = new Map([...svg.matchAll(/data-suspect="([^"]+)" data-height="([^"]+)"/g)].map((m) => [m[1], +m[2]]));
+  assert.equal(heights.size, 10);
+  const [first, ...rest] = report.apps.slice(0, 10);
+  for (const a of rest) assert.ok(Math.abs(heights.get(a.id) / heights.get(first.id) - a.bytes / first.bytes) < 0.001, a.name);
+  const mask = (a) => creature(a, { h: 80, uid: 'x' }).includes('#FFB59E');
+  for (const a of report.apps) assert.equal(mask(a), a.kind === 'web', a.name);
+});
+
+test('app names cannot break out of the line-up', () => {
+  const report = sampleReport();
+  report.apps[0].name = '"><img src=x onerror=alert(1)>';
+  assert.ok(!lineup(report, { fmt: size, whole }).svg.includes('<img'));
 });

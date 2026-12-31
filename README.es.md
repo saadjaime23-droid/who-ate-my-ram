@@ -5,7 +5,7 @@
 </p>
 
 <p align="center">
-  <img src="docs/demo.gif" width="820" alt="El reporte dibuja tu memoria como un módulo de RAM. Al marcar Visual Studio Code y Slack se liberan 2.9 GB.">
+  <img src="docs/demo.gif" width="820" alt="Una rueda de reconocimiento con tus apps abiertas, dibujadas como monstruos tan altos como la memoria que se comieron. Ocho llevan lentes y bigote falso.">
 </p>
 
 <p align="center">
@@ -22,12 +22,18 @@ No hay nada más que instalar. Necesitas [Node.js](https://nodejs.org) 18 o más
 
 Slack, Discord, Teams, Notion, VS Code, Spotify y WhatsApp para Windows corren sobre un motor de navegador. El administrador de tareas los muestra como una docena de procesos sueltos. Esta herramienta suma las piezas y te da un solo número por app.
 
-- **Tu memoria como un módulo de RAM.** 512 cuadros; cada uno es una parte de lo que tienes instalado.
-- **Navegadores disfrazados.** Revisa los archivos de cada app para encontrar Electron, CEF y Qt WebEngine, y le suma WebView2 y WebKit a la app que los abrió.
-- **Lo que recuperarías.** Marca apps y mira cómo se vacían los cuadros.
+- **Una fila de sospechosos.** Cada app abierta es un monstruo tan alto como la memoria que se comió. Si trae lentes y bigote falso, es un navegador disfrazado.
+- **Navegadores descubiertos por sus archivos.** Revisa lo que trae cada app para encontrar Electron, CEF y Qt WebEngine, y le suma WebView2 y WebKit a la app que los abrió.
+- **Lo que recuperarías.** Manda sospechosos a su casa y mira cómo se vacía tu memoria.
 - **Qué usar en su lugar.** Alternativas de código abierto sin navegador propio, para tu sistema, con sus desventajas escritas al lado.
 - **Antes y después.** Guarda tus números, cambia algo y vuelve a medir.
 - **Una imagen para compartir.** Con los nombres de tus apps o sin ellos.
+
+<p align="center">
+  <img src="docs/stick.png" width="820" alt="Tu memoria dibujada como un módulo de RAM con 512 cuadritos, con un color para cada tipo de app.">
+</p>
+
+<p align="center"><sub>Las imágenes muestran una computadora de ejemplo con números inventados.</sub></p>
 
 ## ¿Es seguro?
 

@@ -32,7 +32,7 @@ There is nothing to install and no build step. Please keep it that way: a tool t
 
 - `src/scan/` reads processes, one file per system.
 - `src/group.js` turns processes into apps, and `src/engine.js` finds the browser inside.
-- `web/` is the page. `web/stick.js` draws the RAM stick for the page and for the image.
+- `web/` is the page. `web/suspects.js` draws the creatures and the line-up, `web/stick.js` draws the RAM stick, and `web/card.js` puts the image to share together.
 - `web/strings.js` holds every text. A new language is one more block there.
 
 Reports must never contain command lines or file paths. A test checks it.

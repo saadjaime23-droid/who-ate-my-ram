@@ -1,6 +1,7 @@
 import { COMMAND, STRINGS, headline, pickLanguage, size, title, whole } from './strings.js';
 import { COLORS, allocate, stickSvg } from './stick.js';
 import { cardSvg } from './card.js';
+import { creature, lineup } from './suspects.js';
 
 const REPO = 'https://github.com/saadjaime23-droid/who-ate-my-ram';
 const demo = globalThis.WHO_ATE_MY_RAM_DEMO ?? null;
@@ -50,8 +51,18 @@ const swatch = (kind) => `<span class="swatch ${kind}" style="--c:${COLORS[kind]
 function drawStick() {
   const { report } = state;
   const options = { silk: `${whole(report.memory.installed)}   who-ate-my-ram`, title: title(report, state.lang) };
-  return `<div class="wide">${stickSvg(report, { ...options, perRow: 8 }).svg}</div><div class="narrow">${stickSvg(report, { ...options, perRow: 4, label: () => null }).svg}</div>`;
+  return `<div class="wide">${stickSvg(report, { ...options, perRow: 8, uid: 'mw' }).svg}</div><div class="narrow">${stickSvg(report, { ...options, perRow: 4, uid: 'mn', label: () => null }).svg}</div>`;
 }
+
+function drawLineup() {
+  const { report } = state;
+  const options = { fmt, whole, title: t().lineup };
+  const wide = lineup(report, { ...options, uid: 'w' });
+  const narrow = lineup(report, { ...options, uid: 'n', width: 400, tall: 260, count: 4, marks: 46 });
+  return `<div class="wide" style="--lift:${(wide.lift * 100).toFixed(1)}%">${wide.svg}</div><div class="narrow">${narrow.svg}</div>`;
+}
+
+const portrait = (app) => `<svg class="portrait" viewBox="-54 -98 108 108" aria-hidden="true">${creature(app, { h: 80, uid: `p-${domId(app)}` })}</svg>`;
 
 function drawLegend() {
   const { memory, apps } = state.report;
@@ -100,9 +111,10 @@ function drawApp(app, most) {
   return `<li data-app="${esc(app.id)}" class="${state.closed.has(app.id) ? 'closed' : ''}">
 <div class="row">
 <input type="checkbox" class="pick" aria-label="${esc(t().pick(app.name))}" ${state.closed.has(app.id) ? 'checked' : ''}>
+${portrait(app)}
 <span class="name" style="font-stretch:${(50 + share * 100).toFixed(0)}%;font-weight:${(420 + share * 480).toFixed(0)}">${esc(app.name)}</span>
 <span class="amount">${fmt(app.bytes)}</span>
-<div class="about"><span class="what">${swatch(app.kind)}${what}</span>
+<div class="about"><span class="what">${what}</span>
 <button type="button" class="link toggle" aria-expanded="${isOpen}" aria-controls="${id}">${isOpen ? t().hide : ask}</button></div>
 </div>
 ${isOpen ? `<div class="more" id="${id}"><div>${drawOptions(app)}</div>${drawParts(app)}</div>` : ''}</li>`;
@@ -138,21 +150,27 @@ function draw() {
   const rest = report.apps.length - visible.length;
 
   $('#main').innerHTML = `
-${demo ? `<div class="demo"><p>${t().demo}<br><small>${t().needsNode}</small></p><div class="command"><code>${COMMAND}</code><button type="button" id="copy-command">${t().copy}</button></div></div>` : ''}
-<h1>${esc(title(report, state.lang))}</h1>
+<section class="wall"><div class="wrap"><div class="intro">
+<h1${title(report, state.lang).length > 34 ? ' class="long"' : ''}>${esc(title(report, state.lang).replace(/(\d) (?=[GM]B)|^(\d+) /g, '$1$2\u00a0'))}</h1>
 <p class="lead">${esc(t().summary(webCount, share, whole(report.memory.installed)))}</p>
+${demo ? `<div class="command"><code>${COMMAND}</code><button type="button" id="copy-command">${t().copy}</button></div><p class="demo">${t().demo} ${t().needsNode}</p>` : ''}
+</div>
+${drawLineup()}
+<p class="hint">${t().lineup}</p></div></section>
+<div class="wrap">
+<section class="memory"><h2>${t().stickTitle}</h2>
 ${drawStick()}
-${drawLegend()}
-<section><div class="list-head"><p>${t().pickHint}</p><button type="button" class="btn" id="open-share">${t().share}</button></div>
+${drawLegend()}</section></div>
+<div class="sheet"><div class="wrap"><section><div class="list-head"><p>${t().pickHint}</p><button type="button" class="btn" id="open-share">${t().share}</button></div>
 <ul class="apps">${visible.map((a) => drawApp(a, report.apps[0].bytes)).join('')}</ul>
 ${rest > 0 ? `<p><button type="button" class="link" id="show-all">${t().showMore(rest)}</button></p>` : ''}</section>
 ${drawBefore()}
-<footer><span>${t().how}: ${t().method[report.method]}</span>${demo ? '' : `<span>${t().local}</span>`}<span><a href="${REPO}" target="_blank" rel="noreferrer">${t().project}</a></span></footer>`;
+<footer><span>${t().how}: ${t().method[report.method]}</span>${demo ? '' : `<span>${t().local}</span>`}<span><a href="${REPO}" target="_blank" rel="noreferrer">${t().project}</a></span></footer></div></div>`;
 
   if (state.first) {
-    const sticks = [...document.querySelectorAll('.stick')];
-    for (const s of sticks) s.classList.add('fill');
-    setTimeout(() => sticks.forEach((s) => s.classList.remove('fill')), 1800);
+    const scenes = [...document.querySelectorAll('.stick, .lineup')];
+    for (const s of scenes) s.classList.add('fill');
+    setTimeout(() => scenes.forEach((s) => s.classList.remove('fill')), 1900);
     state.first = false;
   }
   paintClosed();
@@ -162,12 +180,22 @@ function paintClosed() {
   const { closed, report } = state;
   const freed = report.apps.filter((a) => closed.has(a.id));
   for (const run of document.querySelectorAll('.run')) run.classList.toggle('gone', closed.has(run.dataset.run));
+  for (const one of document.querySelectorAll('.suspect')) one.classList.toggle('gone', closed.has(one.dataset.suspect));
+  for (const li of document.querySelectorAll('.apps > li')) {
+    li.classList.toggle('closed', closed.has(li.dataset.app));
+    $('.pick', li).checked = closed.has(li.dataset.app);
+  }
   const bar = $('#bar');
   bar.hidden = freed.length === 0;
   if (freed.length) bar.innerHTML = `<span role="status">${esc(t().without(freed.length, fmt(freed.reduce((n, a) => n + a.bytes, 0))))}</span><button type="button" class="link" id="clear">${t().clear}</button>`;
 }
 
-function highlight(id) {
+function highlight(id, fromLineup = false) {
+  const known = id && state.report.apps.some((a) => a.id === id);
+  for (const s of document.querySelectorAll('.lineup')) {
+    s.classList.toggle('hot', Boolean(known && !fromLineup && s.querySelector(`[data-suspect="${CSS.escape(id)}"]`)));
+    for (const g of s.querySelectorAll('.suspect')) g.classList.toggle('on', g.dataset.suspect === id);
+  }
   for (const s of document.querySelectorAll('.stick')) {
     s.classList.toggle('hot', Boolean(id));
     for (const g of s.querySelectorAll('.run, .tag')) g.classList.toggle('on', (g.dataset.run ?? g.dataset.tag) === id);
@@ -254,7 +282,7 @@ async function measureAgain() {
 }
 
 function showError() {
-  $('#main').innerHTML = `<div class="error"><h1>${t().failed}</h1><p class="lead">${t().failedHelp}</p></div>`;
+  $('#main').innerHTML = `<div class="wrap error"><h1>${t().failed}</h1><p class="lead">${t().failedHelp}</p></div>`;
 }
 
 document.addEventListener('click', async (e) => {
@@ -271,6 +299,12 @@ document.addEventListener('click', async (e) => {
     draw();
     return document.querySelector(`li[data-app="${CSS.escape(app)}"] .toggle`)?.focus({ preventScroll: true });
   }
+  const suspect = e.target.closest('.suspect');
+  if (suspect) {
+    const id = suspect.dataset.suspect;
+    state.closed.has(id) ? state.closed.delete(id) : state.closed.add(id);
+    return paintClosed();
+  }
   switch (e.target.id) {
     case 'again': return measureAgain();
     case 'show-all': state.all = true; return draw();
@@ -286,15 +320,34 @@ document.addEventListener('change', (e) => {
   const li = e.target.matches('.apps .pick') && e.target.closest('li');
   if (!li) return;
   e.target.checked ? state.closed.add(li.dataset.app) : state.closed.delete(li.dataset.app);
-  li.classList.toggle('closed', e.target.checked);
   paintClosed();
 });
+
+// They know you are looking.
+let looking = false;
+function follow(x, y) {
+  if (looking) return;
+  looking = true;
+  requestAnimationFrame(() => {
+    looking = false;
+    for (const one of document.querySelectorAll('.creature')) {
+      const eyes = one.querySelector('.eye')?.getBoundingClientRect();
+      if (!eyes?.width || eyes.bottom < 0 || eyes.top > innerHeight) continue;
+      const dx = x - (eyes.left + eyes.width / 2);
+      const dy = y - (eyes.top + eyes.height / 2);
+      const k = 4.2 / Math.max(60, Math.hypot(dx, dy));
+      for (const p of one.querySelectorAll('.pupil')) p.style.transform = `translate(${(dx * k).toFixed(1)}px, ${(dy * k).toFixed(1)}px)`;
+    }
+  });
+}
 
 const tip = $('#tip');
 document.addEventListener('pointermove', (e) => {
   const run = e.target.closest?.('.run');
   const li = e.target.closest?.('.apps > li');
-  highlight(run?.dataset.run ?? li?.dataset.app ?? null);
+  const suspect = e.target.closest?.('.suspect');
+  highlight(run?.dataset.run ?? li?.dataset.app ?? suspect?.dataset.suspect ?? null, Boolean(suspect));
+  follow(e.clientX, e.clientY);
   if (!run) return void (tip.hidden = true);
   const { run: id } = run.dataset;
   const info = allocate(state.report).runs.find((r) => r.id === id);
