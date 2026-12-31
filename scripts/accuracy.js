@@ -11,7 +11,6 @@ import os from 'node:os';
 import path from 'node:path';
 import { setTimeout as wait } from 'node:timers/promises';
 import { measure } from '../src/index.js';
-import { scanProcesses } from '../src/scan/index.js';
 import { parseVmStat } from '../src/scan/macos.js';
 
 const { platform } = process;
@@ -58,17 +57,13 @@ for (let round = 1; round <= 3; round++) {
   const profile = fs.mkdtempSync(path.join(os.tmpdir(), 'accuracy-'));
   const child = spawn(browser, [`--user-data-dir=${profile}`, '--no-first-run', '--no-default-browser-check', '--no-sandbox', '--disable-extensions', ...(platform === 'linux' && !process.env.DISPLAY ? ['--headless=new'] : []), ...[1, 2, 3, 4].map((n) => page(round * 10 + n))], { stdio: 'ignore', detached: platform !== 'win32' });
   child.unref();
-  await wait(30_000);
+  // Chrome closes some helpers by itself during its first minute. Both readings have to see the same processes.
+  await wait(100_000);
   const before = inUse();
   const report = await measure();
   const app = report.apps.find((a) => /chrome|edge|chromium|brave/i.test(a.name));
   if (!app) console.log('Not found. Open apps:', report.apps.slice(0, 6).map((a) => `${a.name} ${mb(a.bytes)} MB`).join(', '));
   const manager = taskManager();
-  if (platform === 'win32') {
-    // Every program that lives with the browser, as the tool reads it a second time, now that the first reading is over.
-    const near = (await scanProcesses()).processes.filter((p) => p.exe.startsWith(path.dirname(browser)) || /google|chrome/i.test(p.label));
-    console.log(near.map((p) => `${p.name} ${p.args.find((a) => /^--(type|utility-sub-type)=/.test(a)) ?? ''} ${p.args.find((a) => a.startsWith('--utility-sub-type=')) ?? ''} ${mb(p.bytes)}`).join('\n'));
-  }
   if (platform === 'win32') { try { out('taskkill', ['/IM', path.basename(browser), '/F', '/T']); } catch { /* some were gone already */ } } else { try { out('/usr/bin/pkill', ['-f', profile]); } catch { /* nothing left */ } }
   await wait(12_000);
   const back = before - inUse();
