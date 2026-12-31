@@ -75,7 +75,7 @@ It also tells you what else you could use: open source alternatives that do not 
 
 - It only reads. It never closes an app and never asks for an administrator password.
 - Nothing leaves your computer. There is no telemetry, no account and no network request.
-- It has zero dependencies, so `npx` downloads this repository and nothing else.
+- It has zero dependencies, so `npx` downloads this package and nothing else.
 - The report is served on `127.0.0.1` behind a random token, and stops when you press Ctrl+C.
 - It writes one file, and only if you press **Save as my "before"**.
 
