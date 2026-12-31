@@ -32,7 +32,7 @@ for (const app of catalog) {
     text(alt.note, `${where} note`);
     if (/terminal/i.test(alt.builtWith)) problems.push(`${where}: use "terminal": true instead of writing it in "builtWith"`);
     if (!alt.os?.length || alt.os.some((o) => !OS.includes(o))) problems.push(`${where}: "os" must use ${OS.join(', ')}`);
-    if (/electron|\bcef\b|webengine/i.test(alt.builtWith)) problems.push(`${where}: carries its own browser, so it does not belong here`);
+    if (/electron|\bcef\b|webengine|tauri|wails|webview/i.test(alt.builtWith)) problems.push(`${where}: carries its own browser, so it does not belong here`);
   }
 }
 

@@ -14,7 +14,9 @@ const data = (f) => `data:font/woff2;base64,${fs.readFileSync(new URL(f, web)).t
 const plain = (code) => code.replace(/^import .*;$/gm, '').replace(/^export (const|function|async function)/gm, '$1');
 
 const fonts = { anybody: data('fonts/anybody.woff2'), instrument: data('fonts/instrument-sans.woff2') };
-const css = read('style.css').replace('fonts/anybody.woff2', fonts.anybody).replace('fonts/instrument-sans.woff2', fonts.instrument);
+// The demo carries the fonts inside, so it carries their license too.
+const license = `/*\n${['anybody', 'instrument-sans'].map((f) => read(`fonts/${f}-LICENSE.txt`).trim()).join('\n\n')}\n*/\n`;
+const css = license + read('style.css').replace('fonts/anybody.woff2', fonts.anybody).replace('fonts/instrument-sans.woff2', fonts.instrument);
 // stick.js and app.js both have a private "esc": give each file its own scope.
 const wrap = (code, names) => `const {${names}} = (() => {${plain(code)}\nreturn {${names}};})();`;
 const js = [

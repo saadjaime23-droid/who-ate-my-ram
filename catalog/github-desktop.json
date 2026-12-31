@@ -6,8 +6,8 @@
   "alternatives": [
     {
       "name": "SourceGit",
-      "url": "https://github.com/sourcegit-scm/sourcegit",
-      "source": "https://github.com/sourcegit-scm/sourcegit",
+      "url": "https://github.com/sourcegit-org/sourcegit",
+      "source": "https://github.com/sourcegit-org/sourcegit",
       "license": "MIT",
       "builtWith": "C#, Avalonia",
       "os": [

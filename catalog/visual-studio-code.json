@@ -39,7 +39,7 @@
       ],
       "note": {
         "en": "Full editor with language server support. Fewer extensions.",
-        "es": "Editor completo, con soporte de language servers. Menos extensiones."
+        "es": "Editor completo, con ayuda para cada lenguaje (language servers). Menos extensiones."
       }
     },
     {

@@ -54,7 +54,8 @@ export async function scanLinux(proc = '/proc') {
   const total = kb(meminfo, 'MemTotal') ?? os.totalmem();
   const available = kb(meminfo, 'MemAvailable') ?? os.freemem();
   const swapUsed = (kb(meminfo, 'SwapTotal') ?? 0) - (kb(meminfo, 'SwapFree') ?? 0);
-  const pageSize = 4096;
+  // Some ARM laptops use pages of 16 KB instead of 4.
+  const pageSize = kb(read(`${proc}/self/smaps`), 'KernelPageSize') ?? 4096;
   const me = process.getuid?.();
   const processes = [];
   let estimated = 0;

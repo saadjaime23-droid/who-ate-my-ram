@@ -24,7 +24,7 @@
     {
       "name": "Podman",
       "url": "https://podman.io",
-      "source": "https://github.com/containers/podman",
+      "source": "https://github.com/podman-container-tools/podman",
       "license": "Apache-2.0",
       "builtWith": "Go",
       "terminal": true,

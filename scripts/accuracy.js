@@ -39,6 +39,9 @@ function taskManager() {
     const name = exe.replace(/\.exe$/i, '');
     const text = out('powershell.exe', ['-NoProfile', '-Command', `$ErrorActionPreference='SilentlyContinue'; 1..2 | ForEach-Object { $s = (Get-Counter '\\Process(${name}*)\\Working Set - Private').CounterSamples; ($s | Where-Object Status -eq 0 | Measure-Object CookedValue -Sum).Sum; Write-Output ('n ' + @($s).Count + ' good ' + @($s | Where-Object Status -eq 0).Count + ' processes ' + @(Get-Process ${name}).Count) }`]);
     console.log(text.trim().split(/\r?\n/).join(' | '));
+    // The tool also counts the helpers that live in the same folder under other names. This says which ones they are.
+    const folder = path.dirname(path.dirname(path.dirname(browser)));
+    console.log(out('powershell.exe', ['-NoProfile', '-Command', `Get-CimInstance Win32_Process | Where-Object { $_.ExecutablePath -like '${folder}*' } | Group-Object Name | ForEach-Object { "$($_.Name) x$($_.Count) $([math]::Round(($_.Group | Measure-Object PrivatePageCount -Sum).Sum / 1MB)) MB private" }`]).trim().split(/\r?\n/).join(', '));
     return Math.max(...text.split(/\r?\n/).filter((l) => /^\d+$/.test(l.trim())).map(Number));
   }
   if (platform === 'darwin') {

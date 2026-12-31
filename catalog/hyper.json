@@ -53,7 +53,7 @@
       "url": "https://sw.kovidgoyal.net/kitty/",
       "source": "https://github.com/kovidgoyal/kitty",
       "license": "GPL-3.0",
-      "builtWith": "C, Python",
+      "builtWith": "C, Python, Go",
       "os": [
         "macos",
         "linux"

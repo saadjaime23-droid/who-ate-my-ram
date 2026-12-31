@@ -2,19 +2,36 @@
   "name": "Bruno",
   "alternatives": [
     {
-      "name": "Yaak",
-      "url": "https://yaak.app",
-      "source": "https://github.com/mountain-loop/yaak",
-      "license": "MIT",
-      "builtWith": "Rust, Tauri",
+      "name": "Cartero",
+      "url": "https://cartero.danirod.es",
+      "source": "https://github.com/danirod/cartero",
+      "license": "GPL-3.0-or-later",
+      "builtWith": "Rust, GTK",
       "os": [
         "windows",
         "macos",
         "linux"
       ],
       "note": {
-        "en": "Uses the web view already in your system instead of shipping a browser.",
-        "es": "Usa el visor web que ya trae tu sistema en vez de cargar un navegador."
+        "en": "A window like the ones you know, and files you can keep in Git. It does requests and variables, not teams, tests or mock servers.",
+        "es": "Una ventana como las que conoces y archivos que puedes guardar en Git. Hace peticiones y variables; no equipos, pruebas ni servidores simulados."
+      }
+    },
+    {
+      "name": "Posting",
+      "url": "https://posting.sh",
+      "source": "https://github.com/darrenburns/posting",
+      "license": "Apache-2.0",
+      "builtWith": "Python",
+      "terminal": true,
+      "os": [
+        "windows",
+        "macos",
+        "linux"
+      ],
+      "note": {
+        "en": "Imports collections from Postman and Bruno. It lives in the terminal, so there is no window.",
+        "es": "Importa colecciones de Postman y Bruno. Vive en la terminal, así que no tiene ventana."
       }
     },
     {
