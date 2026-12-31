@@ -153,7 +153,7 @@ function draw() {
 <section class="wall"><div class="wrap"><div class="intro">
 <h1${title(report, state.lang).length > 34 ? ' class="long"' : ''}>${esc(title(report, state.lang).replace(/(\d) (?=[GM]B)|^(\d+) /g, '$1$2\u00a0'))}</h1>
 <p class="lead">${esc(t().summary(webCount, share, whole(report.memory.installed)))}</p>
-${demo ? `<div class="command"><code>${COMMAND}</code><button type="button" id="copy-command">${t().copy}</button></div><p class="demo">${t().demo} ${t().needsNode}</p>` : ''}
+${demo ? `<div class="command"><code>${COMMAND}</code><button type="button" id="copy-command">${t().copy}</button></div><button type="button" class="link how" id="open-how">${t().how2.open}</button><p class="demo">${t().demo} ${t().needsNode}</p>` : ''}
 </div>
 ${drawLineup()}
 <p class="hint">${t().lineup}</p></div></section>
@@ -250,6 +250,22 @@ async function openShare() {
   await refresh();
 }
 
+/* ---------- how to run it ---------- */
+
+function openHow(os = /mac/i.test(navigator.userAgent) ? 'macos' : /linux|x11/i.test(navigator.userAgent) && !/android/i.test(navigator.userAgent) ? 'linux' : 'windows') {
+  const h = t().how2;
+  const dialog = $('#how');
+  const steps = [...h.steps[os], ...h.last];
+  const culprit = state.report.apps.find((a) => a.kind === 'web') ?? state.report.apps[0];
+  dialog.innerHTML = `<div class="cover"><svg viewBox="-54 -98 108 108" aria-hidden="true">${creature(culprit, { h: 80, uid: 'how-one' })}</svg><div><h2>${h.title}</h2><p>${h.intro}</p></div><button type="button" class="btn quiet" id="close-how">${t().close}</button></div>
+<div class="tabs" role="group">${Object.entries(h.tabs).map(([k, name]) => `<button type="button" data-os="${k}" aria-pressed="${k === os}">${name}</button>`).join('')}</div>
+<ol>${steps.map(([title, text, commands, note, links], i) => `<li><span aria-hidden="true">${i + 1}</span><div><h3>${esc(title)}</h3><p>${esc(text)}</p>${(commands ?? []).map((c) => `<div class="command"><code>${esc(c)}</code><button type="button" data-copy="${esc(c)}">${t().copy}</button></div>`).join('')}${note ? `<p class="aside">${esc(note)}</p>` : ''}${links ? `<p class="go">${links.map(([name, url]) => `<a href="${url}" target="_blank" rel="noreferrer">${name}</a>`).join('')}</p>` : ''}</div></li>`).join('')}</ol>`;
+  if (!dialog.open) {
+    dialog.showModal();
+    dialog.focus({ preventScroll: true });
+  }
+}
+
 async function copy(text, button) {
   try {
     await navigator.clipboard.writeText(text);
@@ -299,6 +315,11 @@ document.addEventListener('click', async (e) => {
     draw();
     return document.querySelector(`li[data-app="${CSS.escape(app)}"] .toggle`)?.focus({ preventScroll: true });
   }
+  if (e.target.dataset?.os) {
+    openHow(e.target.dataset.os);
+    return $(`[data-os="${e.target.dataset.os}"]`).focus();
+  }
+  if (e.target.dataset?.copy) return copy(e.target.dataset.copy, e.target);
   const suspect = e.target.closest('.suspect');
   if (suspect) {
     const id = suspect.dataset.suspect;
@@ -310,6 +331,8 @@ document.addEventListener('click', async (e) => {
     case 'show-all': state.all = true; return draw();
     case 'clear': state.closed.clear(); return draw();
     case 'open-share': return openShare();
+    case 'open-how': return openHow();
+    case 'close-how': return $('#how').close();
     case 'copy-command': return copy(COMMAND, e.target);
     case 'save-before': state.before = (await api('/api/before', { method: 'POST' })).before; return draw();
     case 'forget-before': await api('/api/before', { method: 'DELETE' }); state.before = null; return draw();

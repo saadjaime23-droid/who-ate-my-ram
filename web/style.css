@@ -178,6 +178,27 @@ dialog img { width: 100%; height: auto; display: block; border-radius: 4px; back
 dialog label { display: inline-flex; gap: 10px; align-items: center; margin: 16px 0; }
 .error { padding: 40px 0; }
 
+.intro .how { display: block; margin-top: 10px; font-weight: 650; font-size: 18px; }
+#how { width: min(820px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); padding: 0; border-radius: 12px; overflow: auto; background: var(--wall); }
+#how:focus { outline: none; }
+#how .cover { display: grid; grid-template-columns: 120px 1fr auto; gap: 24px; align-items: center; padding: 30px 32px 0; background: var(--bag); border-bottom: 26px solid var(--floor); }
+#how .cover svg { width: 120px; height: 120px; margin-bottom: -10px; overflow: visible; }
+#how .cover > div { padding-bottom: 24px; }
+#how .cover p { margin: 0; font-size: 19px; }
+#how .cover .btn { align-self: start; }
+#how .tabs { display: flex; gap: 8px; padding: 24px 32px 0; }
+#how .tabs button { min-height: 46px; padding: 0 20px; border: 2px solid var(--ink); border-radius: 6px; background: none; font-weight: 600; }
+#how .tabs [aria-pressed='true'] { background: var(--ink); color: var(--wall); }
+#how ol { list-style: none; margin: 0; padding: 8px 32px 30px; }
+#how li { display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 20px; padding: 24px 0; border-bottom: 1px solid var(--line); }
+#how li:last-child { border: 0; }
+#how li > span { width: 52px; height: 52px; border-radius: 50%; background: #ee5a3a; color: #2b0b18; display: grid; place-items: center; font: 850 25px/1 'Anybody', sans-serif; }
+#how h3 { margin: 0 0 6px; font: 800 23px/1.15 'Anybody', sans-serif; font-stretch: 112%; }
+#how li p { margin: 0; max-width: 60ch; }
+#how .command { margin-top: 12px; } #how .command code { flex: 1; min-width: 0; font-size: 15px; white-space: pre-wrap; overflow-wrap: anywhere; }
+#how li .aside { margin-top: 12px; color: var(--ink-soft); }
+#how .go { display: flex; gap: 20px; margin-top: 10px; } #how .go a { font-weight: 650; text-underline-offset: 3px; }
+
 @media (max-width: 760px) {
   .top, .wrap { padding-inline: 18px; }
   .wide { display: none; } .narrow { display: block; }
@@ -190,4 +211,8 @@ dialog label { display: inline-flex; gap: 10px; align-items: center; margin: 16p
   .row { grid-template-columns: 26px 52px minmax(0, 1fr) auto; column-gap: 9px; }
   .portrait { width: 52px; height: 52px; }
   .bar { font-size: 17px; padding-inline: 18px; }
+  #how { width: 100%; max-width: 100%; height: 100dvh; max-height: 100dvh; margin: 0; border-radius: 0; }
+  #how .cover { grid-template-columns: 84px 1fr; padding: 18px 18px 0; gap: 14px; } #how .cover svg { width: 84px; height: 84px; align-self: end; } #how .cover .btn { grid-column: 1 / -1; grid-row: 1; justify-self: end; }
+  #how .tabs { padding: 18px 18px 0; } #how .tabs button { flex: 1; padding: 0 8px; }
+  #how ol { padding: 4px 18px 24px; } #how li { grid-template-columns: 38px minmax(0, 1fr); gap: 14px; } #how li > span { width: 38px; height: 38px; font-size: 18px; }
 }
