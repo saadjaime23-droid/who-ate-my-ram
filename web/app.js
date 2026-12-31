@@ -359,6 +359,7 @@ document.addEventListener('pointermove', (e) => {
   tip.style.top = `${e.clientY + 18 + box.height > innerHeight ? e.clientY - box.height - 12 : e.clientY + 18}px`;
 });
 document.addEventListener('focusin', (e) => highlight(e.target.closest?.('.apps > li')?.dataset.app ?? null));
+document.addEventListener('focusout', () => highlight(null));
 
 const topWeb = () => state.report.apps.find((a) => a.kind === 'web' && a.options && (a.options.website || a.options.alternatives.length));
 load(false).then(() => {
