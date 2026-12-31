@@ -98,7 +98,7 @@ On Windows and macOS we opened Chrome with pages that hold memory, on GitHub's m
 | Windows, with its performance counters | 523, 507, 518 MB | 522, 504, 518 MB |
 | macOS, with `footprint` | 607, 605, 606 MB | 606, 605, 606 MB |
 
-Closing Chrome gave back more than that on Windows (668 to 676 MB) and between 538 and 623 MB on the Mac, because part of what a browser uses is not in any app's figure.
+What came back after closing Chrome was a different figure: 668 to 676 MB on Windows, and 538 to 623 MB on the Mac. On those two systems, read the number as what the task manager would say, not as a promise.
 
 **What has not been checked yet:** nobody has repeated this on a Windows or Mac desktop with everyday apps open. If your numbers look wrong, [open an issue](https://github.com/saadjaime23-droid/who-ate-my-ram/issues/new?template=wrong-number.yml). [How it measures](docs/how-it-measures.md) has the details.
 
