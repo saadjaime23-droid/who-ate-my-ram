@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.3.2
+
+- **The catalog follows its own rule.** Yaak is out: it draws its window with a web view, which is what this tool points at. For Postman, Insomnia and Bruno it now suggests Cartero, Posting and Hurl.
+- **Measured on Windows and macOS.** With Chrome open on GitHub's machines, the tool and the system were never more than 3 MB apart. The README has the figures, and the script that makes them.
+- Linux computers with 16 KB memory pages, such as some ARM laptops, get the right figure for programs of other users.
+- White on green is easier to read in dark mode, the file that people share carries the license of its fonts, and the page about Discord says who can already use the version without Electron.
+
 ## 0.3.1
 
 Fixes a report that opened empty: 0.3.0 did not hand one of its own files to the browser. The tests now open every file the report needs. In a narrow window, the button at the top no longer covers the title.

@@ -1,6 +1,6 @@
 {
   "name": "who-ate-my-ram",
-  "version": "0.3.1",
+  "version": "0.3.2",
   "description": "See which apps are eating your RAM, which ones carry a whole browser inside, and what to use instead. One command, nothing to install, nothing leaves your computer.",
   "type": "module",
   "bin": { "who-ate-my-ram": "bin/who-ate-my-ram.js" },

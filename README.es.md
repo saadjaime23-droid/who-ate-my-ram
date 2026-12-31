@@ -75,7 +75,9 @@ Slack, Discord, Teams, Notion, VS Code, Spotify y WhatsApp para Windows corren s
 
 Cuenta la memoria que solo esa app ocupa, que es lo que recuperas al cerrarla. En Linux cerramos apps reales y comparamos con lo que liberó el sistema: la diferencia fue de 2 a 4 MB en nueve pruebas.
 
-**Lo que falta comprobar:** las [pruebas automáticas](https://github.com/saadjaime23-droid/who-ate-my-ram/actions/workflows/test.yml) la corren en Windows, macOS y Linux, pero nadie ha repetido ese experimento en Windows o macOS con apps de todos los días abiertas. Si tus números se ven mal, [avísanos](https://github.com/saadjaime23-droid/who-ate-my-ram/issues/new?template=wrong-number.yml).
+En Windows y Mac abrimos Chrome con páginas que ocupan memoria, en máquinas de GitHub, y comparamos tres veces la herramienta con lo que dice cada sistema de los mismos procesos. La mayor diferencia fue de 3 MB sobre unos 500. [Aquí está el script](scripts/accuracy.js).
+
+**Lo que falta comprobar:** nadie lo ha repetido en una computadora con Windows o Mac y apps de todos los días abiertas. Si tus números se ven mal, [avísanos](https://github.com/saadjaime23-droid/who-ate-my-ram/issues/new?template=wrong-number.yml).
 
 ## Para leer más
 

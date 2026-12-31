@@ -91,7 +91,16 @@ On Linux we closed real apps and compared the tool's figure with what the kernel
 | A heavy Electron app | 771, 767, 771 MB | 774, 770, 774 MB |
 | A small Electron app | 141, 139, 143 MB | 145, 141, 146 MB |
 
-**What has not been checked yet:** the [automatic tests](https://github.com/saadjaime23-droid/who-ate-my-ram/actions/workflows/test.yml) run it on Windows, macOS and Linux machines, but nobody has repeated that experiment on a Windows or Mac desktop with everyday apps open. If your numbers look wrong, [open an issue](https://github.com/saadjaime23-droid/who-ate-my-ram/issues/new?template=wrong-number.yml). [How it measures](docs/how-it-measures.md) has the details.
+On Windows and macOS we opened Chrome with pages that hold memory, on GitHub's machines, and compared the tool with what each system says about the same processes, three times each. [The script is here](scripts/accuracy.js):
+
+| System | The tool said | The system said |
+| --- | --- | --- |
+| Windows, with its performance counters | 523, 507, 518 MB | 522, 504, 518 MB |
+| macOS, with `footprint` | 607, 605, 606 MB | 606, 605, 606 MB |
+
+Closing Chrome gave back more than that on Windows (668 to 676 MB) and between 538 and 623 MB on the Mac, because part of what a browser uses is not in any app's figure.
+
+**What has not been checked yet:** nobody has repeated this on a Windows or Mac desktop with everyday apps open. If your numbers look wrong, [open an issue](https://github.com/saadjaime23-droid/who-ate-my-ram/issues/new?template=wrong-number.yml). [How it measures](docs/how-it-measures.md) has the details.
 
 ## Options
 

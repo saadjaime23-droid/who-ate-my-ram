@@ -33,3 +33,7 @@ We look for files an app has to ship to work, such as `resources/app.asar` (Elec
 ## How the accuracy table was made
 
 On Linux with real, open apps: measure with the tool, add up `AnonPages` and `Shmem` from `/proc/meminfo`, close the app, and add them up again. Three rounds per app. Free memory as a whole moves too much on its own to compare against.
+
+On Windows and macOS: [`scripts/accuracy.js`](../scripts/accuracy.js) opens Chrome with four pages that hold about 100 MB each, waits until it settles, measures it with the tool, and asks the system about the same processes: the performance counters behind Task Manager on Windows, and `footprint` on the Mac. It runs by hand on GitHub's machines ([Accuracy](https://github.com/saadjaime23-droid/who-ate-my-ram/actions/workflows/accuracy.yml)), where anyone can read the results.
+
+It has to wait because Chrome closes some of its own helpers during the first minute. Two readings ten seconds apart see a different number of processes.
