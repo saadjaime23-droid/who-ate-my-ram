@@ -11,7 +11,7 @@ export function size(bytes, lang = 'en') {
 export const whole = (bytes) => `${Math.round(bytes / GB)} GB`;
 
 /** How people run it. Change it here, in both READMEs and in --help when it is on npm. */
-export const COMMAND = 'npx github:saadjaime23-droid/who-ate-my-ram';
+export const COMMAND = 'npx who-ate-my-ram';
 
 export const STRINGS = {
   en: {
@@ -75,7 +75,7 @@ export const STRINGS = {
     swap: (amount) => `Another ${amount} was moved to disk because memory ran short.`,
     demo: 'This is an example computer with made-up numbers. To see yours, run that in a terminal.',
     stickTitle: 'What they left you',
-    needsNode: 'It needs Node.js 18 or newer and Git. Nothing is installed and nothing leaves your computer.',
+    needsNode: 'It needs Node.js 18 or newer. Nothing is installed and nothing leaves your computer.',
     copy: 'Copy',
     how2: {
       open: 'First time? See how, step by step',
@@ -85,18 +85,17 @@ export const STRINGS = {
       steps: {
         windows: [
           ['Open Command Prompt', 'Press the Windows key, type cmd and press Enter. Do not use PowerShell: it may refuse to run the last command.'],
-          ['Install Node.js and Git', 'Paste these lines, one at a time, and accept what they ask. If you already have both, skip this.', ['winget install OpenJS.NodeJS.LTS', 'winget install --id Git.Git -e --source winget'], 'Is winget missing? Download both from their pages and press Next until the end.', [['Node.js', 'https://nodejs.org/en/download'], ['Git', 'https://git-scm.com/downloads']]],
+          ['Install Node.js', 'Paste this and accept what it asks. If you already have it, skip this.', ['winget install OpenJS.NodeJS.LTS'], 'Is winget missing? Download it from its page and press Next until the end.', [['Node.js', 'https://nodejs.org/en/download']]],
           ['Close that window and open a new one', 'Only a new window notices what you just installed. Press the Windows key, type cmd and press Enter again.'],
           ['Call the suspects', 'Paste this. The first time it asks if it can download the program: type y and press Enter.', [COMMAND]],
         ],
         macos: [
           ['Open Terminal', 'Press Command and the space bar, type Terminal and press Enter.'],
           ['Install Node.js', 'Download the installer from its page, open it and press Continue until the end. If you already have it, skip this.', [], '', [['Node.js', 'https://nodejs.org/en/download']]],
-          ['Check that you have Git', 'Paste this. If it answers with a number, you do. If a window offers to install the developer tools, accept and wait.', ['git --version']],
-          ['Call the suspects', 'Open a new Terminal window and paste this. The first time it asks if it can download the program: type y and press Enter.', [COMMAND]],
+          ['Call the suspects', 'Go back to Terminal and paste this. The first time it asks if it can download the program: type y and press Enter.', [COMMAND]],
         ],
         linux: [
-          ['Install Node.js and Git', 'On Ubuntu, Linux Mint or Debian, open a terminal and paste the first line. The second one has to answer 18 or more.', ['sudo apt install -y nodejs npm git', 'node --version'], 'On other systems, use their own package manager. If your version is too old, get a newer one from the Node.js page.', [['Node.js', 'https://nodejs.org/en/download']]],
+          ['Install Node.js', 'On Ubuntu, Linux Mint or Debian, open a terminal and paste the first line. The second one has to answer 18 or more.', ['sudo apt install -y nodejs npm', 'node --version'], 'On other systems, use their own package manager. If your version is too old, get a newer one from the Node.js page.', [['Node.js', 'https://nodejs.org/en/download']]],
           ['Call the suspects', 'Paste this. The first time it asks if it can download the program: type y and press Enter.', [COMMAND]],
         ],
       },
@@ -183,7 +182,7 @@ export const STRINGS = {
     swap: (amount) => `Otros ${amount} pasaron al disco porque faltó memoria.`,
     demo: 'Esta es una computadora de ejemplo con números inventados. Para ver la tuya, corre eso en una terminal.',
     stickTitle: 'Lo que te dejaron',
-    needsNode: 'Necesita Node.js 18 o más nuevo y Git. No instala nada y nada sale de tu computadora.',
+    needsNode: 'Necesita Node.js 18 o más nuevo. No instala nada y nada sale de tu computadora.',
     copy: 'Copiar',
     how2: {
       open: '¿Primera vez? Mira cómo, paso a paso',
@@ -193,18 +192,17 @@ export const STRINGS = {
       steps: {
         windows: [
           ['Abre el Símbolo del sistema', 'Presiona la tecla Windows, escribe cmd y presiona Enter. No uses PowerShell: puede negarse a correr el último comando.'],
-          ['Instala Node.js y Git', 'Pega estas líneas, una por una, y acepta lo que pidan. Si ya tienes los dos, salta este paso.', ['winget install OpenJS.NodeJS.LTS', 'winget install --id Git.Git -e --source winget'], '¿No tienes winget? Descarga los dos desde sus páginas y presiona Siguiente hasta el final.', [['Node.js', 'https://nodejs.org/en/download'], ['Git', 'https://git-scm.com/downloads']]],
+          ['Instala Node.js', 'Pega esto y acepta lo que pida. Si ya lo tienes, salta este paso.', ['winget install OpenJS.NodeJS.LTS'], '¿No tienes winget? Descárgalo desde su página y presiona Siguiente hasta el final.', [['Node.js', 'https://nodejs.org/en/download']]],
           ['Cierra esa ventana y abre otra', 'Solo una ventana nueva se entera de lo que acabas de instalar. Presiona la tecla Windows, escribe cmd y presiona Enter otra vez.'],
           ['Llama a los sospechosos', 'Pega esto. La primera vez pregunta si puede descargar el programa: escribe y, y presiona Enter.', [COMMAND]],
         ],
         macos: [
           ['Abre Terminal', 'Presiona Comando y la barra espaciadora, escribe Terminal y presiona Enter.'],
           ['Instala Node.js', 'Descarga el instalador de su página, ábrelo y presiona Continuar hasta el final. Si ya lo tienes, salta este paso.', [], '', [['Node.js', 'https://nodejs.org/en/download']]],
-          ['Revisa que tengas Git', 'Pega esto. Si contesta con un número, lo tienes. Si una ventana ofrece instalar las herramientas de desarrollo, acepta y espera.', ['git --version']],
-          ['Llama a los sospechosos', 'Abre otra ventana de Terminal y pega esto. La primera vez pregunta si puede descargar el programa: escribe y, y presiona Enter.', [COMMAND]],
+          ['Llama a los sospechosos', 'Regresa a Terminal y pega esto. La primera vez pregunta si puede descargar el programa: escribe y, y presiona Enter.', [COMMAND]],
         ],
         linux: [
-          ['Instala Node.js y Git', 'En Ubuntu, Linux Mint o Debian, abre una terminal y pega la primera línea. La segunda tiene que contestar 18 o más.', ['sudo apt install -y nodejs npm git', 'node --version'], 'En otros sistemas, usa su propio gestor de paquetes. Si tu versión es muy vieja, consigue una más nueva en la página de Node.js.', [['Node.js', 'https://nodejs.org/en/download']]],
+          ['Instala Node.js', 'En Ubuntu, Linux Mint o Debian, abre una terminal y pega la primera línea. La segunda tiene que contestar 18 o más.', ['sudo apt install -y nodejs npm', 'node --version'], 'En otros sistemas, usa su propio gestor de paquetes. Si tu versión es muy vieja, consigue una más nueva en la página de Node.js.', [['Node.js', 'https://nodejs.org/en/download']]],
           ['Llama a los sospechosos', 'Pega esto. La primera vez pregunta si puede descargar el programa: escribe y, y presiona Enter.', [COMMAND]],
         ],
       },

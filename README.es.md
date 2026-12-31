@@ -13,10 +13,10 @@
 </p>
 
 ```sh
-npx github:saadjaime23-droid/who-ate-my-ram
+npx who-ate-my-ram
 ```
 
-No hay nada más que instalar. Necesitas [Node.js](https://nodejs.org) 18 o más nuevo y [Git](https://git-scm.com), en Windows, macOS o Linux.
+No hay nada más que instalar. Necesitas [Node.js](https://nodejs.org) 18 o más nuevo, en Windows, macOS o Linux.
 
 <details>
 <summary><b>¿Primera vez? Paso a paso</b></summary>
@@ -24,19 +24,18 @@ No hay nada más que instalar. Necesitas [Node.js](https://nodejs.org) 18 o más
 **Windows**
 
 1. Presiona la tecla Windows, escribe `cmd` y presiona Enter. No uses PowerShell: puede negarse a correr `npx`.
-2. Pega `winget install OpenJS.NodeJS.LTS` y luego `winget install --id Git.Git -e --source winget`.
+2. Pega `winget install OpenJS.NodeJS.LTS`.
 3. Cierra esa ventana y abre otra. Solo una ventana nueva se entera de lo que instalaste.
 4. Pega el comando de arriba. La primera vez pregunta si puede descargar el programa: escribe `y` y presiona Enter.
 
 **Mac**
 
 1. Instala Node.js desde [su página](https://nodejs.org/en/download).
-2. Abre Terminal y pega `git --version`. Si una ventana ofrece instalar las herramientas de desarrollo, acepta y espera.
-3. Abre otra ventana de Terminal y pega el comando de arriba.
+2. Abre Terminal y pega el comando de arriba. La primera vez pregunta si puede descargar el programa: escribe `y` y presiona Enter.
 
 **Ubuntu, Linux Mint o Debian**
 
-1. Abre una terminal y pega `sudo apt install -y nodejs npm git`. Luego `node --version` tiene que contestar 18 o más.
+1. Abre una terminal y pega `sudo apt install -y nodejs npm`. Luego `node --version` tiene que contestar 18 o más.
 2. Pega el comando de arriba.
 
 El reporte se abre en tu navegador. Al terminar, regresa a la ventana y presiona Ctrl+C.

@@ -2,6 +2,8 @@
 
 ## 0.3.0
 
+On npm: `npx who-ate-my-ram` is all you type, and Git is not needed any more.
+
 Three pages to read around the demo, in English and Spanish: which apps use Electron and how to check yours by hand, lighter alternatives (made from the catalogue, so a new entry appears there by itself), and why Discord uses so much RAM. The Spanish version of the site has its own address, `/es/`.
 
 ## 0.2.0

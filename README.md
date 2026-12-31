@@ -13,10 +13,10 @@
 </p>
 
 ```sh
-npx github:saadjaime23-droid/who-ate-my-ram
+npx who-ate-my-ram
 ```
 
-That is the whole installation. You need [Node.js](https://nodejs.org) 18 or newer and [Git](https://git-scm.com), on Windows, macOS or Linux.
+That is the whole installation. You need [Node.js](https://nodejs.org) 18 or newer, on Windows, macOS or Linux.
 
 <details>
 <summary><b>First time? Step by step</b></summary>
@@ -24,19 +24,18 @@ That is the whole installation. You need [Node.js](https://nodejs.org) 18 or new
 **Windows**
 
 1. Press the Windows key, type `cmd` and press Enter. Do not use PowerShell: it may refuse to run `npx`.
-2. Paste `winget install OpenJS.NodeJS.LTS`, and then `winget install --id Git.Git -e --source winget`.
+2. Paste `winget install OpenJS.NodeJS.LTS`.
 3. Close that window and open a new one. Only a new window notices what you installed.
 4. Paste the command above. The first time it asks if it can download the program: type `y` and press Enter.
 
 **Mac**
 
 1. Install Node.js from [its page](https://nodejs.org/en/download).
-2. Open Terminal and paste `git --version`. If a window offers to install the developer tools, accept and wait.
-3. Open a new Terminal window and paste the command above.
+2. Open Terminal and paste the command above. The first time it asks if it can download the program: type `y` and press Enter.
 
 **Ubuntu, Linux Mint or Debian**
 
-1. Open a terminal and paste `sudo apt install -y nodejs npm git`. Then `node --version` has to answer 18 or more.
+1. Open a terminal and paste `sudo apt install -y nodejs npm`. Then `node --version` has to answer 18 or more.
 2. Paste the command above.
 
 The report opens in your browser. When you finish, go back to the window and press Ctrl+C.
